@@ -1,8 +1,8 @@
 // ---------- Book Texture Themes ----------
 const BOOK_THEMES = {
     normal:      { name: 'Normal',                       folder: 'normal' },
-    xali:        { name: "Xali's Enchanted Books",       folder: 'xali' },
-    beautiful:   { name: 'Beautiful Enchanted Books',    folder: 'beautiful' }
+    xali:        { name: "Xali's Enchanted Books",       folder: 'xali',      map: {} },
+    beautiful:   { name: 'Beautiful Enchanted Books',    folder: 'beautiful', map: {} }
 };
 
 const THEME_KEY = 'skittle-book-theme';
@@ -15,9 +15,24 @@ try {
 
 // ---------- Image Paths ----------
 const ASSETS = '../../shared/assets';
-const bookIconPath = (enchId) => `${ASSETS}/books/${BOOK_THEMES[currentTheme].folder}/${enchId}.png`;
+
+const bookFolder = () => `${ASSETS}/books/${BOOK_THEMES[currentTheme].folder}`;
+
+const bookIconPath = (enchId) => {
+    const map = BOOK_THEMES[currentTheme].map || {};
+    return `${bookFolder()}/${map[enchId] || enchId + '.png'}`;
+};
+
+const bookGenericPath = () => `${bookFolder()}/generic.png`;
 const itemIconPath = (itemId) => `${ASSETS}/items/${itemId}.png`;
-const iconTag = (src) => `<img class="icon" src="${src}" alt="" onerror="this.remove()">`;
+
+// Fallback
+const iconTag = (src, fallback) => {
+    const onerr = fallback
+        ? `this.onerror=function(){this.remove()};this.src='${fallback}'`
+        : `this.remove()`;
+    return `<img class="icon" src="${src}" alt="" onerror="${onerr}">`;
+}
 
 // ---------- Footer Dropdown ----------
 function setupThemeSelect(onChange) {

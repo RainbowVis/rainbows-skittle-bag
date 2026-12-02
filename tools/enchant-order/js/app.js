@@ -38,7 +38,7 @@ function renderItems() {
     const ids = itemsFor(state.version);
     if (!ids.includes(state.item)) state.item = 'sword';
     $('items').innerHTML = ids.map((id) =>
-        `<button class="slot ${id === state.item ? 'selected' : ''}" data-item="${id}">${ITEMS[id].name}</button>`
+        `<button class="slot ${id === state.item ? 'selected' : ''}" data-item="${id}">${iconTag(itemIconPath(id))}${ITEMS[id].name}</button>`
     ).join('');
 }
 
@@ -61,7 +61,7 @@ function renderEnchants() {
 
         return `<div class="row ${blocked ? 'blocked' : ''}">
             <input type="checkbox" id="e-${e.id}" data-ench="${e.id}" ${on ? 'checked' : ''} ${blocked ? 'disabled' : ''}>
-            <label for="e-${e.id}">${e.name}</label>
+            <label for="e-${e.id}">${iconTag(bookIconPath(e.id))}${e.name}</label>
             <select data-level="${e.id}">${options}</select>
         </div>`;
     }).join('');
@@ -143,5 +143,6 @@ $('calculate-btn').addEventListener('click', () => {
 });
 
 // ---------- Start ----------
+setupThemeSelect(refresh);
 renderVersions();
 refresh();

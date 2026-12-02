@@ -299,3 +299,34 @@ select {
 .row.blocked label {
     cursor: not-allowed;
 }
+
+/* Icons */
+.icon {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    flex: none;
+}
+
+.slot .icon {
+    display: block;
+    margin: 0 auto 4px;
+}
+
+.row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 24px 16px 40px;
+    color: var(--muted);
+}
+
+footer select {
+    width: auto;
+    margin-left: 8px;
+}

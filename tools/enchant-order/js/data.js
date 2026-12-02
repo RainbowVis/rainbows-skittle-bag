@@ -1,24 +1,32 @@
 // ---------- Item Groups ----------
 const ARMOR = ['helmet', 'chestplate', 'leggings', 'boots'];
 const TOOLS = ['pickaxe', 'axe', 'shovel', 'hoe'];
-const ALL =   ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', ...ARMOR];
+const MISC  = ['shears', 'shield', 'elytra', 'flint_steel', 'carrot_stick', 'fungus_stick', 'brush'];
+const ALL   = ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', ...ARMOR, ...MISC];
 
 // ---------- Items: "since" = first Java minor version it exists (1.14 -> 14) ----------
 const ITEMS = {
-    sword:      { name: 'Sword', since: 0 },
-    pickaxe:    { name: 'Pickaxe', since: 0 },
-    axe:        { name: 'Axe', since: 0 },
-    shovel:     { name: 'Shovel', since: 0 },
-    hoe:        { name: 'Hoe', since: 0 },
-    bow:        { name: 'Bow', since: 0 },
-    rod:        { name: 'Fishing Rod', since: 0 },
-    helmet:     { name: 'Helmet', since: 0 },
-    chestplate: { name: 'Chestplate', since: 0 },
-    leggings:   { name: 'Leggings', since: 0 },
-    boots:      { name: 'Boots', since: 0 },
-    trident:    { name: 'Trident', since: 13 },
-    crossbow:   { name: 'Crossbow', since: 14 },
-    mace:       { name: 'Mace', since: 21 }
+    sword:          { name: 'Sword',                    since: 0 },
+    pickaxe:        { name: 'Pickaxe',                  since: 0 },
+    axe:            { name: 'Axe',                      since: 0 },
+    shovel:         { name: 'Shovel',                   since: 0 },
+    hoe:            { name: 'Hoe',                      since: 0 },
+    bow:            { name: 'Bow',                      since: 0 },
+    rod:            { name: 'Fishing Rod',              since: 0 },
+    helmet:         { name: 'Helmet',                   since: 0 },
+    chestplate:     { name: 'Chestplate',               since: 0 },
+    leggings:       { name: 'Leggings',                 since: 0 },
+    boots:          { name: 'Boots',                    since: 0 },
+    trident:        { name: 'Trident',                  since: 13 },
+    crossbow:       { name: 'Crossbow',                 since: 14 },
+    mace:           { name: 'Mace',                     since: 21 },
+    shears:         { name: 'Shears',                   since: 0 },
+    flint_steel:    { name: 'Flint and Steel',          since: 0 },
+    carrot_stick:   { name: 'Carrot on a Stick',        since: 0 },
+    shield:         { name: 'Shield',                   since: 9 },
+    elytra:         { name: 'Elytra',                   since: 9 },
+    fungus_stick:   { name: 'Warped Fungus on a Stick', since: 16 },
+    brush:          { name: 'Brush',                    since: 20 }
 };
 
 // ---------- Enchantments ----------
@@ -42,25 +50,25 @@ const ENCHANTS = [
     { id: 'frost_walker',          name: 'Frost Walker',          max: 2, mult: 4, since: 9,  items: ['boots'], group: 'walk' },
     { id: 'soul_speed',            name: 'Soul Speed',            max: 3, mult: 8, since: 16, items: ['boots'] },
     { id: 'swift_sneak',           name: 'Swift Sneak',           max: 3, mult: 8, since: 19, items: ['leggings'] },
-    { id: 'binding_curse',         name: 'Curse of Binding',      max: 1, mult: 8, since: 11, items: ARMOR },
+    { id: 'binding_curse',         name: 'Curse of Binding',      max: 1, mult: 8, since: 11, items: [...ARMOR, 'elytra'] },
 
     // --- Weapon Enchants ---
     { id: 'sharpness',             name: 'Sharpness',             max: 5, mult: 1, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
-    { id: 'smite',                 name: 'Smite',                 max: 5, mult: 2, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
-    { id: 'bane_of_arthropods',    name: 'Bane of Arthropods',    max: 5, mult: 2, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
+    { id: 'smite',                 name: 'Smite',                 max: 5, mult: 2, since: 0,  items: ['sword', 'axe', 'mace'], group: 'dmg' },
+    { id: 'bane_of_arthropods',    name: 'Bane of Arthropods',    max: 5, mult: 2, since: 0,  items: ['sword', 'axe', 'mace'], group: 'dmg' },
     { id: 'knockback',             name: 'Knockback',             max: 2, mult: 2, since: 0,  items: ['sword'] },
-    { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,  items: ['sword'] },
+    { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,  items: ['sword', 'mace'] },
     { id: 'looting',               name: 'Looting',               max: 3, mult: 4, since: 0,  items: ['sword'] },
     { id: 'sweeping',              name: 'Sweeping Edge',         max: 3, mult: 4, since: 11, items: ['sword'] },
 
     // --- Tool Enchants ---
-    { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,  items: TOOLS },
-    { id: 'silk_touch',            name: 'Silk Touch',            max: 1, mult: 8, since: 0,  items: TOOLS, group: 'fortune' },
+    { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,  items: [...TOOLS, 'shears'] },
+    { id: 'silk_touch',            name: 'Silk Touch',            max: 1, mult: 8, since: 0,  items: [...TOOLS, 'shears'], group: 'fortune' },
     { id: 'fortune',               name: 'Fortune',               max: 3, mult: 4, since: 0,  items: TOOLS, group: 'fortune' },
 
     // --- Mace Enchants ---
-    { id: 'density',               name: 'Density',               max: 5, mult: 2, since: 21, items: ['mace'], group: 'mace' },
-    { id: 'breach',                name: 'Breach',                max: 4, mult: 4, since: 21, items: ['mace'], group: 'mace' },
+    { id: 'density',               name: 'Density',               max: 5, mult: 2, since: 21, items: ['mace'], group: 'dmg' },
+    { id: 'breach',                name: 'Breach',                max: 4, mult: 4, since: 21, items: ['mace'], group: 'dmg' },
     { id: 'wind_burst',            name: 'Wind Burst',            max: 3, mult: 4, since: 21, items: ['mace'] },
 
     // --- Bow Enchants ---
@@ -87,7 +95,7 @@ const ENCHANTS = [
     // --- Miscellaneous Enchants ---
     { id: 'unbreaking',            name: 'Unbreaking',            max: 3, mult: 2, since: 0,  items: ALL },
     { id: 'mending',               name: 'Mending',               max: 1, mult: 4, since: 9,  items: ALL, group: 'inf' },
-    { id: 'vanishing_curse',       name: 'Curse of Vanishing',    max: 1, mult: 8, since: 11, items: ALL }
+    { id: 'vanishing_curse',       name: 'Curse of Vanishing',    max: 1, mult: 8, since: 11, items: ALL.filter((i) => i !== 'flint_steel') }
 ];
 
 // ---------- Helper Functions ----------

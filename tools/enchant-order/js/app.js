@@ -122,7 +122,7 @@ $('calculate-btn').addEventListener('click', () => {
 
     if (!plan) {
         plan = optimize(state.item, picks, false);
-        tooMuch == true;
+        tooMuch = true;
     }
 
     const steps = plan.steps.map((s, i) => {

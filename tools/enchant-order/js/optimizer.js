@@ -70,7 +70,7 @@ function optimize(itemId, picks, cap = true) {
     // Turns the winning path into readable list of steps for enchanting
     const label = (mask) => picks
         .filter((_, i) => mask & (1 << i))
-        .map((p) => `$enchById(p.id).name} ${ROMAN_NUMS[p.level]}`)
+        .map((p) => `${enchById(p.id).name} ${ROMAN_NUMS[p.level]}`)
         .join(' + ');
 
     const bookSteps = (mask, uses) => {

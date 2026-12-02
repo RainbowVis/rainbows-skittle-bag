@@ -20,7 +20,7 @@ const bookFolder = () => `${ASSETS}/books/${BOOK_THEMES[currentTheme].folder}`;
 
 const bookIconPath = (enchId) => {
     const map = BOOK_THEMES[currentTheme].map || {};
-    return `${bookFolder()}/${map[enchId] || enchId + '.gif'}`;
+    return `${bookFolder()}/${map[enchId] || enchId + '.png'}`;
 };
 
 const bookGenericPath = () => `${bookFolder()}/generic.gif`;

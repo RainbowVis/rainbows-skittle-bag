@@ -255,6 +255,37 @@ select {
     white-space: nowrap;
 }
 
+/* Results Extras */
+.step .num {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--gold);
+}
+
+.step .cost.too-much {
+    color: #ff6b6b;
+}
+
+.total {
+    padding: 12px;
+    text-align: center;
+    color: var(--green);
+    background: #202020;
+    box-shadow:
+        inset 3px 3px 0 #0e0e0e,
+        inset -3px -3px 0 #4a4a4a;
+}
+
+.notice {
+    padding: 10px;
+    color: #ff6b6b;
+    text-align: center;
+    background: #2a1a1a;
+    box-shadow:
+        inset 3px 3px 0 #0e0e0e,
+        inset -3px -3px 0 #4a4a4a;
+}
+
 /* Dropdown Menu */
 .row select {
     width: auto;

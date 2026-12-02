@@ -115,11 +115,31 @@ $('ench').addEventListener('change', (e) => {
 });
 
 $('calculate-btn').addEventListener('click', () => {
-    // PLACEHOLDER
-    $('result').innerHTML = Object.entries(state.picked).map(([id, lvl]) => {
-        const e = ENCHANTS.find((x) => x.id === id);
-        return `<div class="step"><span>${e.name} ${ROMAN[lvl]}</span></div>`;
+    const picks = Object.entries(state.picked).map(([id, level]) => ({ id, level }));
+
+    let plan = optimize(state.item, picks);
+    let tooMuch = false;
+
+    if (!plan) {
+        plan = optimize(state.item, picks, false);
+        tooMuch == true;
+    }
+
+    const steps = plan.steps.map((s, i) => {
+        const bad = s.cost > MAX_LEVELS;
+        return `<div class="step">
+            <span class="num">${i + 1}</span>
+            <span>${s.left} + ${s.right}</span>
+            <span class="cost ${bad ? 'too-much' : ''}">${s.cost} lvls</span>
+        </div>`;
     }).join('');
+
+    const warning = tooMuch
+        ? `<div class="notice">Too Expensive! Every order has at least one step costing 40+ levels in Survival.</div>`
+        : '';
+    
+    $('result').innerHTML = warning + steps +
+        `<div class="total">Total: ${plan.total} levels</div>`;
 });
 
 // ---------- Start ----------

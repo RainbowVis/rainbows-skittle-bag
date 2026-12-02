@@ -1,12 +1,12 @@
 // ---------- Book Texture Themes ----------
 const BOOK_THEMES = {
-    normal:      { name: 'Normal',                       folder: 'normal' },
+    default:      { name: 'Default',                       folder: 'default' },
     xali:        { name: "Xali's Enchanted Books",       folder: 'xali',      map: {} },
     beautiful:   { name: 'Beautiful Enchanted Books',    folder: 'beautiful', map: {} }
 };
 
 const THEME_KEY = 'skittle-book-theme';
-let currentTheme = 'normal';
+let currentTheme = 'default';
 
 try {
     const saved = localStorage.getItem(THEME_KEY);

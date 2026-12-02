@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>𝐑𝐚𝐢𝐧𝐛𝐨𝐰'𝐬 𝐒𝐤𝐢𝐭𝐭𝐥𝐞 𝐓𝐨𝐨𝐥𝐁𝐚𝐠 | 𝔼𝕟𝕔𝕙𝕒𝕟𝕥 𝕆𝕣𝕕𝕖𝕣 ℂ𝕒𝕝𝕔𝕦𝕝𝕒𝕥𝕠𝕣</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Enchant Order<br>Calculator</h1>
+    <p>Find the cheapest way to combine enchantments on the anvil for any of your needs!</p>
+</header>
+
+<main>
+    <div class="left">
+        <div class="top">
+            <section class="panel" id="version-panel">
+                <h2>1. Game Version</h2>
+                <div class="edition-toggle">
+                    <button class="slot selected" data-edition="java">Java</button>
+                    <button class="slot" data-edition="bedrock">Bedrock</button>
+                </div>
+                <select id="version-select"></select>
+            </section>
+
+            <section class="panel" id="item-panel">
+                <h2>2. Item</h2>
+                <div class="items" id="items"></div>
+            </section>
+        </div>
+
+        <section class="panel" id="enchant-panel">
+            <h2>3. Enchantments</h2>
+            <div class="ench" id="ench"></div>
+        </section>
+    </div>
+
+    <div class="right">
+        <section class="panel" id="result-panel">
+            <h2>4. Best Order</h2>
+            <button class="btn" id="calculate-btn" disabled>Calculate</button>
+            <div id="result"></div>
+        </section>
+    </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/anvil.js"></script>
+<script src="js/optimizer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+// ---------- Item Groups ----------
+const ARMOR = ['helmet', 'chestplate', 'leggings', 'boots'];
+const TOOLS = ['pickaxe', 'axe', 'shovel', 'hoe'];
+const ALL =   ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', ...ARMOR];
+
+// ---------- Items: "since" = first Java minor version it exists (1.14 -> 14) ----------
+const ITEMS = {
+    sword:      { name: 'Sword', since: 0 },
+    pickaxe:    { name: 'Pickaxe', since: 0 },
+    axe:        { name: 'Axe', since: 0 },
+    shovel:     { name: 'Shovel', since: 0 },
+    hoe:        { name: 'Hoe', since: 0 },
+    bow:        { name: 'Bow', since: 0 },
+    rod:        { name: 'Fishing Rod', since: 0 },
+    helmet:     { name: 'Helmet', since: 0 },
+    chestplate: { name: 'Chestplate', since: 0 },
+    leggings:   { name: 'Leggings', since: 0 },
+    boots:      { name: 'Boots', since: 0 },
+    trident:    { name: 'Trident', since: 13 },
+    crossbow:   { name: 'Crossbow', since: 14 },
+    mace:       { name: 'Mace', since: 21 }
+};
+
+// ---------- Enchantments ----------
+// max       = maximum level of the enchantment
+// mult      = ITEM anvil cost multiplier (a book uses half of this, minimum 1)
+// since     = first Java minor version it exists
+// items     = array of items that can be enchanted with this enchantment
+// group     = group of enchantments that are mutually exclusive (only one can be applied to an item)
+// conflicts = array of enchantments that cannot be applied to the same item
+const ENCHANTS = [
+    // --- Armor Enchants ---
+    { id: 'protection',            name: 'Protection',            max: 4, mult: 1, since: 0,  items: ARMOR, group: 'prot' },
+    { id: 'fire_protection',       name: 'Fire Protection',       max: 4, mult: 2, since: 0,  items: ARMOR, group: 'prot' },
+    { id: 'blast_protection',      name: 'Blast Protection',      max: 4, mult: 4, since: 0,  items: ARMOR, group: 'prot' },
+    { id: 'projectile_protection', name: 'Projectile Protection', max: 4, mult: 2, since: 0,  items: ARMOR, group: 'prot' },
+    { id: 'thorns',                name: 'Thorns',                max: 3, mult: 8, since: 0,  items: ARMOR },
+    { id: 'respiration',           name: 'Respiration',           max: 3, mult: 4, since: 0,  items: ['helmet'] },
+    { id: 'aqua_affinity',         name: 'Aqua Affinity',         max: 1, mult: 4, since: 0,  items: ['helmet'] },
+    { id: 'feather_falling',       name: 'Feather Falling',       max: 4, mult: 2, since: 0,  items: ['boots'] },
+    { id: 'depth_strider',         name: 'Depth Strider',         max: 3, mult: 4, since: 0,  items: ['boots'], group: 'walk' },
+    { id: 'frost_walker',          name: 'Frost Walker',          max: 2, mult: 4, since: 9,  items: ['boots'], group: 'walk' },
+    { id: 'soul_speed',            name: 'Soul Speed',            max: 3, mult: 8, since: 16, items: ['boots'] },
+    { id: 'swift_sneak',           name: 'Swift Sneak',           max: 3, mult: 8, since: 19, items: ['leggings'] },
+    { id: 'binding_curse',         name: 'Curse of Binding',      max: 1, mult: 8, since: 11, items: ARMOR },
+
+    // --- Weapon Enchants ---
+    { id: 'sharpness',             name: 'Sharpness',             max: 5, mult: 1, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
+    { id: 'smite',                 name: 'Smite',                 max: 5, mult: 2, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
+    { id: 'bane_of_arthropods',    name: 'Bane of Arthropods',    max: 5, mult: 2, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
+    { id: 'knockback',             name: 'Knockback',             max: 2, mult: 2, since: 0,  items: ['sword'] },
+    { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,  items: ['sword'] },
+    { id: 'looting',               name: 'Looting',               max: 3, mult: 4, since: 0,  items: ['sword'] },
+    { id: 'sweeping',              name: 'Sweeping Edge',         max: 3, mult: 4, since: 11, items: ['sword'] },
+
+    // --- Tool Enchants ---
+    { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,  items: TOOLS },
+    { id: 'silk_touch',            name: 'Silk Touch',            max: 1, mult: 8, since: 0,  items: TOOLS, group: 'fortune' },
+    { id: 'fortune',               name: 'Fortune',               max: 3, mult: 4, since: 0,  items: TOOLS, group: 'fortune' },
+
+    // --- Mace Enchants ---
+    { id: 'density',               name: 'Density',               max: 5, mult: 2, since: 21, items: ['mace'], group: 'mace' },
+    { id: 'breach',                name: 'Breach',                max: 4, mult: 4, since: 21, items: ['mace'], group: 'mace' },
+    { id: 'wind_burst',            name: 'Wind Burst',            max: 3, mult: 4, since: 21, items: ['mace'] },
+
+    // --- Bow Enchants ---
+    { id: 'power',                 name: 'Power',                 max: 5, mult: 1, since: 0,  items: ['bow'] },
+    { id: 'punch',                 name: 'Punch',                 max: 2, mult: 4, since: 0,  items: ['bow'] },
+    { id: 'flame',                 name: 'Flame',                 max: 1, mult: 4, since: 0,  items: ['bow'] },
+    { id: 'infinity',              name: 'Infinity',              max: 1, mult: 8, since: 0,  items: ['bow'], group: 'inf' },
+
+    // --- Crossbow Enchants ---
+    { id: 'multishot',             name: 'Multishot',             max: 1, mult: 4, since: 14, items: ['crossbow'], group: 'xbow' },
+    { id: 'piercing',              name: 'Piercing',              max: 4, mult: 1, since: 14, items: ['crossbow'], group: 'xbow' },
+    { id: 'quick_charge',          name: 'Quick Charge',          max: 3, mult: 2, since: 14, items: ['crossbow'] },
+
+    // --- Trident Enchants ---
+    { id: 'impaling',              name: 'Impaling',              max: 5, mult: 4, since: 13, items: ['trident'] },
+    { id: 'riptide',               name: 'Riptide',               max: 3, mult: 4, since: 13, items: ['trident'], conflicts: ['loyalty', 'channeling'] },
+    { id: 'loyalty',               name: 'Loyalty',               max: 3, mult: 2, since: 13, items: ['trident'] },
+    { id: 'channeling',            name: 'Channeling',            max: 1, mult: 8, since: 13, items: ['trident'] },
+
+    // --- Fishing Rod Enchants ---
+    { id: 'luck_of_the_sea',       name: 'Luck of the Sea',       max: 3, mult: 4, since: 0,  items: ['rod'] },
+    { id: 'lure',                  name: 'Lure',                  max: 3, mult: 4, since: 0,  items: ['rod'] },
+
+    // --- Miscellaneous Enchants ---
+    { id: 'unbreaking',            name: 'Unbreaking',            max: 3, mult: 2, since: 0,  items: ALL },
+    { id: 'mending',               name: 'Mending',               max: 1, mult: 4, since: 9,  items: ALL, group: 'inf' },
+    { id: 'vanishing_curse',       name: 'Curse of Vanishing',    max: 1, mult: 8, since: 11, items: ALL }
+];
+
+// ---------- Helper Functions ----------
+const bookMult = (e) => Math.max(1, Math.floor(e.mult / 2));
+
+const itemsFor = (ver) =>
+    Object.keys(ITEMS).filter((k) => ITEMS[k].since <= ver);
+
+const enchantsFor = (item, ver) =>
+    ENCHANTS.filter((e) => e.items.includes(item) && e.since <= ver);
+
+const conflicts = (a, b) =>
+    a.id !== b.id && (
+        (a.group && a.group === b.group) ||
+        (a.conflicts || []).includes(b.id) ||
+        (b.conflicts || []).includes(a.id)
+    );

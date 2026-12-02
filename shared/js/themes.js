@@ -23,7 +23,7 @@ const bookIconPath = (enchId) => {
     return `${bookFolder()}/${map[enchId] || enchId + '.png'}`;
 };
 
-const bookGenericPath = () => `${bookFolder()}/generic.png`;
+const bookGenericPath = () => `${bookFolder()}/generic.gif`;
 const itemIconPath = (itemId) => `${ASSETS}/items/${itemId}.png`;
 
 // Fallback

@@ -79,7 +79,7 @@ function renderEnchants() {
 
         return `<div class="row ${blocked ? 'blocked' : ''}">
             <input type="checkbox" id="e-${e.id}" data-ench="${e.id}" ${on ? 'checked' : ''} ${blocked ? 'disabled' : ''}>
-            <label for="e-${e.id}">${iconTag(bookSources(e.id), level())}${e.name}</label>
+            <label for="e-${e.id}">${iconTag(bookSources(e.id, level))}${e.name}</label>
             <select data-level="${e.id}">${options}</select>
         </div>`;
     }).join('');

@@ -8,7 +8,7 @@ const ICON_NAMES = {
 
 function itemBase(itemId, material) {
     if (!material) return itemId;
-    return ICON_NAMES[`${materials}:${itemId}`] || `${material}_${itemId}`;
+    return ICON_NAMES[`${material}:${itemId}`] || `${material}_${itemId}`;
 }
 
 // Returns the list of files to try, in order

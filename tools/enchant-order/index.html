@@ -18,31 +18,32 @@
 <main>
     <div class="left">
         <div class="top">
-            <section class="panel" id="version-panel">
-                <h2>1. Game Version</h2>
-                <div class="edition-toggle">
-                    <button class="slot selected" data-edition="java">Java</button>
-                    <button class="slot" data-edition="bedrock">Bedrock</button>
-                </div>
-                <select id="version-select"></select>
-            </section>
+            <div class="stack">
+                <section class="panel" id="version-panel">
+                    <h2>1. Game Version</h2>
+                    <div class="edition-toggle">
+                        <button class="slot selected" data-edition="java">Java</button>
+                        <button class="slot" data-edition="bedrock">Bedrock</button>
+                    </div>
+                    <select id="version-select"></select>
+                </section>
+
+                <section class="panel" id="material-panel" hidden>
+                    <h2>3. Material</h2>
+                    <div class="items" id="materials"></div>
+                </section>
+            </div>
 
             <section class="panel" id="item-panel">
                 <h2>2. Item</h2>
                 <div class="items" id="items"></div>
             </section>
+        
+            <section class="panel" id="enchant-panel">
+                <h2>4. Enchantments</h2>
+                <div class="ench" id="ench"></div>
+            </section>
         </div>
-
-        <section class="panel" id="material-panel" hidden>
-            <h2>3. Material</h2>
-            <div class="items" id="materials"></div>
-        </section>
-
-        <section class="panel" id="enchant-panel">
-            <h2>4. Enchantments</h2>
-            <div class="ench" id="ench"></div>
-        </section>
-    </div>
 
     <div class="right">
         <section class="panel" id="result-panel">

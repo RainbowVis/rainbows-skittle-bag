@@ -1,8 +1,12 @@
 // ---------- Book Texture Themes ----------
 const BOOK_THEMES = {
-    default:      { name: 'Default',                       folder: 'default' },
-    xali:        { name: "Xali's Enchanted Books",       folder: 'xali',      map: {} },
-    beautiful:   { name: 'Beautiful Enchanted Books',    folder: 'beautiful', map: {} }
+    default:      { name: 'Default',                      folder: 'default' },
+    xali:         { name: "Xali's Enchanted Books",       folder: 'xali',         map: {} },
+    beautiful:    { name: 'Beautiful Enchanted Books',    folder: 'beautiful',    map: {} },
+    better:       { name: 'Even Better Enchants',         folder: 'better',       map: {} },
+    mars:         { name: "Mar's Enchanted Books",        folder: 'mars',         map: {} },
+    recovered:    { name: 'Re-covered',                   folder: 'recovered',    map: {} },
+    bibliophilia: { name: 'Bibliophilia',                 folder: 'bibliophilia', map: {} }
 };
 
 const THEME_KEY = 'skittle-book-theme';

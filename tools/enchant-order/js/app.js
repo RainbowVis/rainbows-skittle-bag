@@ -34,6 +34,16 @@ const $ = (id) => document.getElementById(id);
 const levelOf = (e) => state.picked[e.id] || state.levels[e.id] || e.max;
 
 // ---------- Rendering ----------
+function slotIcon(kind, ench, cls = '') {
+    const names = ench.map((p) => `${enchById(p.id).name} ${ROMAN[p.level]}`).join(', ');
+    if (kind === 'item') {
+        const tip = ITEMS[state.item].name + (names ? ` (${names})` : '');
+        return iconTag(itemSources(state.item, state.material, false), cls, tip);
+    }
+    const src = ench.length === 1 ? bookSources(ench[0].id, ench[0].level) : bookGenericSources();
+    return iconTag(src, cls, names);
+}
+
 function renderVersions() {
     $('version-select').innerHTML = VERSIONS[state.edition]
         .map((v) => `<option value="${v.num}">${v.label}</option>`).join('');
@@ -168,7 +178,16 @@ $('calculate-btn').addEventListener('click', () => {
         const bad = s.cost > MAX_LEVELS;
         return `<div class="step">
             <span class="num">${i + 1}</span>
-            <span>${s.left} + ${s.right}</span>
+            <div class="step-main">
+                <div class="mini-anvil">
+                    ${slotIcon(s.leftKind, s.leftEnch, 'small')}
+                    <span class="sign">+</span>
+                    ${slotIcon('book', s.rightEnch, 'small')}
+                    <span class="sign">=</span>
+                    ${slotIcon(s.resultKind, s.resultEnch, 'small')}
+                </div>
+                <span class="step-text">${s.left} + ${s.right}</span>
+            </div>
             <span class="cost ${bad ? 'too-much' : ''}">${s.cost} lvls</span>
         </div>`;
     }).join('');

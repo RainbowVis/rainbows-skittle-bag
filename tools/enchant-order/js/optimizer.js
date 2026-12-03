@@ -73,6 +73,8 @@ function optimize(itemId, picks, cap = true) {
         .map((p) => `${enchById(p.id).name} ${ROMAN_NUMS[p.level]}`)
         .join(' + ');
 
+    const picksOf = (mask) => picks.filter((_, i) => mask & (1 << i));
+    
     const bookSteps = (mask, uses) => {
         const how = books[mask].get(uses).how;
         if (!how) return [];
@@ -82,7 +84,12 @@ function optimize(itemId, picks, cap = true) {
             {
                 left: `Book: ${label(how.a)}`,
                 right: `Book: ${label(how.b)}`,
-                cost: how.step
+                cost: how.step,
+                leftKind: 'book',
+                leftEnch: picksOf(how.a),
+                rightEnch: picksOf(how.b),
+                resultKind: 'book',
+                resultEnch: picksOf(how.a | how.b)
             }
         ];
     };
@@ -96,7 +103,12 @@ function optimize(itemId, picks, cap = true) {
             {
                 left: how.prev ? `${ITEMS[itemId].name} (${label(how.prev)})` : ITEMS[itemId].name,
                 right: `Book: ${label(how.s)}`,
-                cost: how.step
+                cost: how.step,
+                leftKind: 'item',
+                leftEnch: picksOf(how.prev),
+                rightEnch: picksOf(how.s),
+                resultKind: 'item',
+                resultEnch: picksOf(how.prev | how.s)
             }
         ];
     };

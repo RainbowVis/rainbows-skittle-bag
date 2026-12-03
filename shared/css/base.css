@@ -380,3 +380,29 @@ footer select {
     font-family: 'Press Start 2P', 'Courier New', monospace;
     color: var(--gold);
 }
+
+/* Step Icons */
+.step-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mini-anvil {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mini-anvil .sign {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--gold);
+}
+
+.step-text {
+    font-size: 18px;
+    line-height: 1.15;
+    color: var(--muted);
+}

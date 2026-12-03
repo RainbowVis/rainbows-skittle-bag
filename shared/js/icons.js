@@ -40,6 +40,17 @@ function bookSources(enchId, level) {
     return list;
 }
 
+// This is for "any enchantment" book, used for books holding several enchantments
+function bookGenericSources() {
+    const theme = BOOK_THEMES[currentTheme];
+    const list = [];
+    if (theme.folder !== 'default' && theme.generic) {
+        list.push(`${ASSETS}/books/${theme.folder}/${theme.generic}`);
+    }
+    list.push(`${ASSETS}/books/default/generic.gif`);
+    return list;
+}
+
 // ---------- <img> Builder (w/ fallbacks) ----------
 function iconTag(sources, cls = '', title = '') {
     const list = Array.isArray(sources) ? sources : [sources];

@@ -330,3 +330,48 @@ footer select {
     width: auto;
     margin-left: 8px;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+.icon {
+    object-fit: contain;
+}
+
+.icon.big {
+    width: 64px;
+    height: 64px;
+}
+
+.icon.small {
+    width: 32px;
+    height: 32px;
+}
+
+.showcase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--slot);
+    box-shadow:
+        inset 3px 3px 0 #0e0e0e,
+        inset -3px -3px 0 #4a4a4a;
+}
+
+.showcase .books {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-width: 220px;
+}
+
+.showcase .sign {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    color: var(--gold);
+}

@@ -4,19 +4,53 @@ const TOOLS = ['pickaxe', 'axe', 'shovel', 'hoe'];
 const MISC  = ['shears', 'shield', 'elytra', 'flint_steel', 'carrot_stick', 'fungus_stick', 'brush'];
 const ALL   = ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', ...ARMOR, ...MISC];
 
+// ---------- Materials ----------
+const MATERIALS = {
+    wooden:        { name: 'Wooden',          since: 0 },
+    leather:       { name: 'Leather',         since: 0 },
+    stone:         { name: 'Stone',           since: 0 },
+    chainmail:     { name: 'Chainmail',       since: 0 },
+    iron:          { name: 'Iron',            since: 0 },
+    golden:        { name: 'Golden',          since: 0 },
+    diamond:       { name: 'Diamond',         since: 0 },
+    turtle:        { name: 'Turtle Shell',    since: 13 },
+    netherite:     { name: 'Netherite',       since: 16 },
+    copper:        { name: 'Copper',          since: 21.09 }
+};
+
+const TOOL_MATS = [
+    'wooden',
+    'stone',
+    'copper',
+    'iron',
+    'golden',
+    'diamond',
+    'netherite'
+];
+
+const ARMOR_MATS = [
+    'leather',
+    'chainmail',
+    'copper',
+    'iron',
+    'golden',
+    'diamond',
+    'netherite'
+];
+
 // ---------- Items: "since" = first Java minor version it exists (1.14 -> 14) ----------
 const ITEMS = {
-    sword:          { name: 'Sword',                    since: 0 },
-    pickaxe:        { name: 'Pickaxe',                  since: 0 },
-    axe:            { name: 'Axe',                      since: 0 },
-    shovel:         { name: 'Shovel',                   since: 0 },
-    hoe:            { name: 'Hoe',                      since: 0 },
+    sword:          { name: 'Sword',                    since: 0,          materials: TOOL_MATS },
+    pickaxe:        { name: 'Pickaxe',                  since: 0,          materials: TOOL_MATS },
+    axe:            { name: 'Axe',                      since: 0,          materials: TOOL_MATS },
+    shovel:         { name: 'Shovel',                   since: 0,          materials: TOOL_MATS },
+    hoe:            { name: 'Hoe',                      since: 0,          materials: TOOL_MATS },
     bow:            { name: 'Bow',                      since: 0 },
     rod:            { name: 'Fishing Rod',              since: 0 },
-    helmet:         { name: 'Helmet',                   since: 0 },
-    chestplate:     { name: 'Chestplate',               since: 0 },
-    leggings:       { name: 'Leggings',                 since: 0 },
-    boots:          { name: 'Boots',                    since: 0 },
+    helmet:         { name: 'Helmet',                   since: 0,          materials: [...ARMOR_MATS, 'turtle'] },
+    chestplate:     { name: 'Chestplate',               since: 0,          materials: ARMOR_MATS },
+    leggings:       { name: 'Leggings',                 since: 0,          materials: ARMOR_MATS },
+    boots:          { name: 'Boots',                    since: 0,          materials: ARMOR_MATS },
     trident:        { name: 'Trident',                  since: 13 },
     crossbow:       { name: 'Crossbow',                 since: 14 },
     mace:           { name: 'Mace',                     since: 21 },
@@ -59,7 +93,7 @@ const ENCHANTS = [
     { id: 'knockback',             name: 'Knockback',             max: 2, mult: 2, since: 0,  items: ['sword'] },
     { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,  items: ['sword', 'mace'] },
     { id: 'looting',               name: 'Looting',               max: 3, mult: 4, since: 0,  items: ['sword'] },
-    { id: 'sweeping',              name: 'Sweeping Edge',         max: 3, mult: 4, since: 11, items: ['sword'] },
+    { id: 'sweeping_edge',         name: 'Sweeping Edge',         max: 3, mult: 4, since: 11, items: ['sword'] },
 
     // --- Tool Enchants ---
     { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,  items: [...TOOLS, 'shears'] },
@@ -103,6 +137,9 @@ const bookMult = (e) => Math.max(1, Math.floor(e.mult / 2));
 
 const itemsFor = (ver) =>
     Object.keys(ITEMS).filter((k) => ITEMS[k].since <= ver);
+
+const materialsFor = (item, ver) =>
+    (ITEMS[item].materials || []).filter((m) => MATERIALS[m].since <= ver);
 
 const enchantsFor = (item, ver) =>
     ENCHANTS.filter((e) => e.items.includes(item) && e.since <= ver);

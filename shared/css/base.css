@@ -1,5 +1,12 @@
 :root {
-    --bg: #161616;
+    --heading: #ffd24a;
+    --heading-shadow: 2px 2px 0 #000;
+    --slot-dark: #0e0e0e;
+    --slot-light: #4a4a4a;
+    --slot-hover: #303030;
+    --ink: #e8e8e8;
+    --selected: #7ee04a;
+    --bg: #2a1730;
     --panel: #3b3b3b;
     --bevel-light: #555555;
     --bevel-dark: #1c1c1c;
@@ -15,6 +22,9 @@
 * { box-sizing: border-box; }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     margin: 0;
     background: var(--bg);
     color: var(--text);
@@ -39,11 +49,13 @@ h1 {
 
 header p {
     margin: 0;
-    color: var(--muted);
+    color: #e8e8e8;
+    text-shadow: 2px 2px 0 #000;
 }
 
 /* Page Layout */
 main {
+    flex: 1;
     max-width: 1000px;
     margin: 0 auto;
     padding: 16px;
@@ -100,8 +112,8 @@ main {
 h2 {
     font-family: 'Press Start 2P', 'Courier New', monospace;
     font-size: 12px;
-    color: var(--gold);
-    text-shadow: 2px 2px 0 #000;
+    color: var(--heading);
+    text-shadow: var(--heading-shadow);
     line-height: 1.5;
     margin: 0 0 14px;
 }
@@ -109,13 +121,13 @@ h2 {
 /* Inputs */
 .slot, .row {
     background: var(--slot);
+    color: var(--ink);
     box-shadow:
-        inset 3px 3px 0 #0e0e0e,
-        inset -3px -3px 0 #4a4a4a;
+        inset 3px 3px 0 var(--slot-dark),
+        inset -3px -3px 0 var(--slot-light);
 }
 
 .slot {
-    color: var(--text);
     border: 0;
     cursor: pointer;
     font: inherit;
@@ -124,11 +136,11 @@ h2 {
 }
 
 .slot:hover {
-    background: #303030;
+    background: var(--slot-hover);
 }
 
 .slot.selected {
-    outline: 3px solid var(--green);
+    outline: 5px solid var(--selected);
     outline-offset: -3px;
 }
 
@@ -141,7 +153,15 @@ h2 {
 
 .items {
     display: grid;
+    grid-template-columns: 1fr 1fr 110px;
+    grid-template-rows: 80px 80px;
+    gap: 8px;
+}
+
+.materials {
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    grid-template-rows: 90px 90px;
     gap: 8px;
 }
 
@@ -326,9 +346,12 @@ select {
 
 /* Footer */
 footer {
+    position: sticky;
+    bottom: 0;
     text-align: center;
     padding: 24px 16px 40px;
-    color: var(--muted);
+    color: #e8e8e8;
+    text-shadow: 2px 2px 0 #000;
 }
 
 footer select {

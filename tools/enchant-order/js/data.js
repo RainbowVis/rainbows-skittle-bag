@@ -2,7 +2,7 @@
 const ARMOR = ['helmet', 'chestplate', 'leggings', 'boots'];
 const TOOLS = ['pickaxe', 'axe', 'shovel', 'hoe'];
 const MISC  = ['shears', 'shield', 'elytra', 'flint_steel', 'carrot_stick', 'fungus_stick', 'brush'];
-const ALL   = ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', ...ARMOR, ...MISC];
+const ALL   = ['sword', ...TOOLS, 'bow', 'crossbow', 'trident', 'mace', 'rod', 'spear', ...ARMOR, ...MISC];
 
 // ---------- Materials ----------
 const MATERIALS = {
@@ -60,7 +60,8 @@ const ITEMS = {
     shield:         { name: 'Shield',                   since: 9 },
     elytra:         { name: 'Elytra',                   since: 9 },
     fungus_stick:   { name: 'Warped Fungus on a Stick', since: 16 },
-    brush:          { name: 'Brush',                    since: 20 }
+    brush:          { name: 'Brush',                    since: 20 },
+    spear:          { name: 'Spear',                    since: 21.11,      materials: TOOL_MATS }
 };
 
 // ---------- Enchantments ----------
@@ -72,64 +73,65 @@ const ITEMS = {
 // conflicts = array of enchantments that cannot be applied to the same item
 const ENCHANTS = [
     // --- Armor Enchants ---
-    { id: 'protection',            name: 'Protection',            max: 4, mult: 1, since: 0,  items: ARMOR, group: 'prot' },
-    { id: 'fire_protection',       name: 'Fire Protection',       max: 4, mult: 2, since: 0,  items: ARMOR, group: 'prot' },
-    { id: 'blast_protection',      name: 'Blast Protection',      max: 4, mult: 4, since: 0,  items: ARMOR, group: 'prot' },
-    { id: 'projectile_protection', name: 'Projectile Protection', max: 4, mult: 2, since: 0,  items: ARMOR, group: 'prot' },
-    { id: 'thorns',                name: 'Thorns',                max: 3, mult: 8, since: 0,  items: ARMOR },
-    { id: 'respiration',           name: 'Respiration',           max: 3, mult: 4, since: 0,  items: ['helmet'] },
-    { id: 'aqua_affinity',         name: 'Aqua Affinity',         max: 1, mult: 4, since: 0,  items: ['helmet'] },
-    { id: 'feather_falling',       name: 'Feather Falling',       max: 4, mult: 2, since: 0,  items: ['boots'] },
-    { id: 'depth_strider',         name: 'Depth Strider',         max: 3, mult: 4, since: 0,  items: ['boots'], group: 'walk' },
-    { id: 'frost_walker',          name: 'Frost Walker',          max: 2, mult: 4, since: 9,  items: ['boots'], group: 'walk' },
-    { id: 'soul_speed',            name: 'Soul Speed',            max: 3, mult: 8, since: 16, items: ['boots'] },
-    { id: 'swift_sneak',           name: 'Swift Sneak',           max: 3, mult: 8, since: 19, items: ['leggings'] },
-    { id: 'binding_curse',         name: 'Curse of Binding',      max: 1, mult: 8, since: 11, items: [...ARMOR, 'elytra'] },
+    { id: 'protection',            name: 'Protection',            max: 4, mult: 1, since: 0,      items: ARMOR, group: 'prot' },
+    { id: 'fire_protection',       name: 'Fire Protection',       max: 4, mult: 2, since: 0,      items: ARMOR, group: 'prot' },
+    { id: 'blast_protection',      name: 'Blast Protection',      max: 4, mult: 4, since: 0,      items: ARMOR, group: 'prot' },
+    { id: 'projectile_protection', name: 'Projectile Protection', max: 4, mult: 2, since: 0,      items: ARMOR, group: 'prot' },
+    { id: 'thorns',                name: 'Thorns',                max: 3, mult: 8, since: 0,      items: ARMOR },
+    { id: 'respiration',           name: 'Respiration',           max: 3, mult: 4, since: 0,      items: ['helmet'] },
+    { id: 'aqua_affinity',         name: 'Aqua Affinity',         max: 1, mult: 4, since: 0,      items: ['helmet'] },
+    { id: 'feather_falling',       name: 'Feather Falling',       max: 4, mult: 2, since: 0,      items: ['boots'] },
+    { id: 'depth_strider',         name: 'Depth Strider',         max: 3, mult: 4, since: 0,      items: ['boots'], group: 'walk' },
+    { id: 'frost_walker',          name: 'Frost Walker',          max: 2, mult: 4, since: 9,      items: ['boots'], group: 'walk' },
+    { id: 'soul_speed',            name: 'Soul Speed',            max: 3, mult: 8, since: 16,     items: ['boots'] },
+    { id: 'swift_sneak',           name: 'Swift Sneak',           max: 3, mult: 8, since: 19,     items: ['leggings'] },
+    { id: 'binding_curse',         name: 'Curse of Binding',      max: 1, mult: 8, since: 11,     items: [...ARMOR, 'elytra'] },
 
     // --- Weapon Enchants ---
-    { id: 'sharpness',             name: 'Sharpness',             max: 5, mult: 1, since: 0,  items: ['sword', 'axe'], group: 'dmg' },
-    { id: 'smite',                 name: 'Smite',                 max: 5, mult: 2, since: 0,  items: ['sword', 'axe', 'mace'], group: 'dmg' },
-    { id: 'bane_of_arthropods',    name: 'Bane of Arthropods',    max: 5, mult: 2, since: 0,  items: ['sword', 'axe', 'mace'], group: 'dmg' },
-    { id: 'knockback',             name: 'Knockback',             max: 2, mult: 2, since: 0,  items: ['sword'] },
-    { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,  items: ['sword', 'mace'] },
-    { id: 'looting',               name: 'Looting',               max: 3, mult: 4, since: 0,  items: ['sword'] },
-    { id: 'sweeping_edge',         name: 'Sweeping Edge',         max: 3, mult: 4, since: 11, items: ['sword'] },
+    { id: 'sharpness',             name: 'Sharpness',             max: 5, mult: 1, since: 0,      items: ['sword', 'axe', 'spear'], group: 'dmg' },
+    { id: 'smite',                 name: 'Smite',                 max: 5, mult: 2, since: 0,      items: ['sword', 'axe', 'mace', 'spear'], group: 'dmg' },
+    { id: 'bane_of_arthropods',    name: 'Bane of Arthropods',    max: 5, mult: 2, since: 0,      items: ['sword', 'axe', 'mace', 'spear'], group: 'dmg' },
+    { id: 'knockback',             name: 'Knockback',             max: 2, mult: 2, since: 0,      items: ['sword', 'spear'] },
+    { id: 'fire_aspect',           name: 'Fire Aspect',           max: 2, mult: 4, since: 0,      items: ['sword', 'mace', 'spear'] },
+    { id: 'looting',               name: 'Looting',               max: 3, mult: 4, since: 0,      items: ['sword', 'spear'] },
+    { id: 'sweeping_edge',         name: 'Sweeping Edge',         max: 3, mult: 4, since: 11,     items: ['sword'] },
+    { id: 'lunge',                 name: 'Lunge',                 max: 3, mult: 2, since: 21.11,  items: ['spear'] },
 
     // --- Tool Enchants ---
-    { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,  items: [...TOOLS, 'shears'] },
-    { id: 'silk_touch',            name: 'Silk Touch',            max: 1, mult: 8, since: 0,  items: [...TOOLS, 'shears'], group: 'fortune' },
-    { id: 'fortune',               name: 'Fortune',               max: 3, mult: 4, since: 0,  items: TOOLS, group: 'fortune' },
+    { id: 'efficiency',            name: 'Efficiency',            max: 5, mult: 1, since: 0,      items: [...TOOLS, 'shears'] },
+    { id: 'silk_touch',            name: 'Silk Touch',            max: 1, mult: 8, since: 0,      items: [...TOOLS, 'shears'], group: 'fortune' },
+    { id: 'fortune',               name: 'Fortune',               max: 3, mult: 4, since: 0,      items: TOOLS, group: 'fortune' },
 
     // --- Mace Enchants ---
-    { id: 'density',               name: 'Density',               max: 5, mult: 2, since: 21, items: ['mace'], group: 'dmg' },
-    { id: 'breach',                name: 'Breach',                max: 4, mult: 4, since: 21, items: ['mace'], group: 'dmg' },
-    { id: 'wind_burst',            name: 'Wind Burst',            max: 3, mult: 4, since: 21, items: ['mace'] },
+    { id: 'density',               name: 'Density',               max: 5, mult: 2, since: 21,     items: ['mace'], group: 'dmg' },
+    { id: 'breach',                name: 'Breach',                max: 4, mult: 4, since: 21,     items: ['mace'], group: 'dmg' },
+    { id: 'wind_burst',            name: 'Wind Burst',            max: 3, mult: 4, since: 21,     items: ['mace'] },
 
     // --- Bow Enchants ---
-    { id: 'power',                 name: 'Power',                 max: 5, mult: 1, since: 0,  items: ['bow'] },
-    { id: 'punch',                 name: 'Punch',                 max: 2, mult: 4, since: 0,  items: ['bow'] },
-    { id: 'flame',                 name: 'Flame',                 max: 1, mult: 4, since: 0,  items: ['bow'] },
-    { id: 'infinity',              name: 'Infinity',              max: 1, mult: 8, since: 0,  items: ['bow'], group: 'inf' },
+    { id: 'power',                 name: 'Power',                 max: 5, mult: 1, since: 0,      items: ['bow'] },
+    { id: 'punch',                 name: 'Punch',                 max: 2, mult: 4, since: 0,      items: ['bow'] },
+    { id: 'flame',                 name: 'Flame',                 max: 1, mult: 4, since: 0,      items: ['bow'] },
+    { id: 'infinity',              name: 'Infinity',              max: 1, mult: 8, since: 0,      items: ['bow'], group: 'inf' },
 
     // --- Crossbow Enchants ---
-    { id: 'multishot',             name: 'Multishot',             max: 1, mult: 4, since: 14, items: ['crossbow'], group: 'xbow' },
-    { id: 'piercing',              name: 'Piercing',              max: 4, mult: 1, since: 14, items: ['crossbow'], group: 'xbow' },
-    { id: 'quick_charge',          name: 'Quick Charge',          max: 3, mult: 2, since: 14, items: ['crossbow'] },
+    { id: 'multishot',             name: 'Multishot',             max: 1, mult: 4, since: 14,     items: ['crossbow'], group: 'xbow' },
+    { id: 'piercing',              name: 'Piercing',              max: 4, mult: 1, since: 14,     items: ['crossbow'], group: 'xbow' },
+    { id: 'quick_charge',          name: 'Quick Charge',          max: 3, mult: 2, since: 14,     items: ['crossbow'] },
 
     // --- Trident Enchants ---
-    { id: 'impaling',              name: 'Impaling',              max: 5, mult: 4, since: 13, items: ['trident'] },
-    { id: 'riptide',               name: 'Riptide',               max: 3, mult: 4, since: 13, items: ['trident'], conflicts: ['loyalty', 'channeling'] },
-    { id: 'loyalty',               name: 'Loyalty',               max: 3, mult: 2, since: 13, items: ['trident'] },
-    { id: 'channeling',            name: 'Channeling',            max: 1, mult: 8, since: 13, items: ['trident'] },
+    { id: 'impaling',              name: 'Impaling',              max: 5, mult: 4, since: 13,     items: ['trident'] },
+    { id: 'riptide',               name: 'Riptide',               max: 3, mult: 4, since: 13,     items: ['trident'], conflicts: ['loyalty', 'channeling'] },
+    { id: 'loyalty',               name: 'Loyalty',               max: 3, mult: 2, since: 13,     items: ['trident'] },
+    { id: 'channeling',            name: 'Channeling',            max: 1, mult: 8, since: 13,     items: ['trident'] },
 
     // --- Fishing Rod Enchants ---
-    { id: 'luck_of_the_sea',       name: 'Luck of the Sea',       max: 3, mult: 4, since: 0,  items: ['rod'] },
-    { id: 'lure',                  name: 'Lure',                  max: 3, mult: 4, since: 0,  items: ['rod'] },
+    { id: 'luck_of_the_sea',       name: 'Luck of the Sea',       max: 3, mult: 4, since: 0,      items: ['rod'] },
+    { id: 'lure',                  name: 'Lure',                  max: 3, mult: 4, since: 0,      items: ['rod'] },
 
     // --- Miscellaneous Enchants ---
-    { id: 'unbreaking',            name: 'Unbreaking',            max: 3, mult: 2, since: 0,  items: ALL },
-    { id: 'mending',               name: 'Mending',               max: 1, mult: 4, since: 9,  items: ALL, group: 'inf' },
-    { id: 'vanishing_curse',       name: 'Curse of Vanishing',    max: 1, mult: 8, since: 11, items: ALL.filter((i) => i !== 'flint_steel') }
+    { id: 'unbreaking',            name: 'Unbreaking',            max: 3, mult: 2, since: 0,      items: ALL },
+    { id: 'mending',               name: 'Mending',               max: 1, mult: 4, since: 9,      items: ALL, group: 'inf' },
+    { id: 'vanishing_curse',       name: 'Curse of Vanishing',    max: 1, mult: 8, since: 11,     items: ALL }
 ];
 
 // ---------- Helper Functions ----------

@@ -6,10 +6,13 @@
     <title>𝐑𝐚𝐢𝐧𝐛𝐨𝐰'𝐬 𝐒𝐤𝐢𝐭𝐭𝐥𝐞 𝐓𝐨𝐨𝐥𝐁𝐚𝐠 | 𝔼𝕟𝕔𝕙𝕒𝕟𝕥 𝕆𝕣𝕕𝕖𝕣 ℂ𝕒𝕝𝕔𝕦𝕝𝕒𝕥𝕠𝕣</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="../../shared/css/appearance.css">
+    <script src="../../shared/js/appearance.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div id="bg-layer"></div>
 <header>
     <h1>Enchant Order<br>Calculator</h1>
     <p>Find the cheapest way to combine enchantments on the anvil for any of your needs!</p>
@@ -30,7 +33,7 @@
 
                 <section class="panel" id="material-panel" hidden>
                     <h2>3. Material</h2>
-                    <div class="items" id="materials"></div>
+                    <div class="materials" id="materials"></div>
                 </section>
             </div>
 
@@ -55,9 +58,17 @@
     </div>
 </main>
 
-<footer>
-    <label for="theme-select">Enchanted Book Textures:</label>
-    <select id="theme-select"></select>
+<footer class="footer-container">
+    <div class="footer-controls">
+        <label for="ui-theme-select">Interface:</label>
+        <select id="ui-theme-select"></select>
+
+        <label for="bg-select">Background:</label>
+        <select id="bg-select"></select>
+
+        <label for="theme-select">Enchanted Book Textures:</label>
+        <select id="theme-select"></select>
+    </div>
 </footer>
 
 <script src="../../shared/js/themes.js"></script>

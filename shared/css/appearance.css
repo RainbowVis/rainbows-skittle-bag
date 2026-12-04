@@ -1,0 +1,69 @@
+/* Light Theme */
+:root[data-theme="light"] {
+    --bg: #6b6b6b;
+    --panel: #c6c6c6;
+    --bevel-light: #ffffff;
+    --bevel-dark: #555555;
+    --slot: #8b8b8b;
+    --slot-dark: #373737;
+    --slot-light: #ffffff;
+    --slot-hover: #9e9e9e;
+    --ink: #1a1a1a;
+    --heading: #404040;
+    --heading-shadow: none;
+    --selected: #ff6cf3;
+}
+
+/* Background Picture + Vignette */
+:root {
+    --vignette: 0.4;
+}
+
+#bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0) 45%,
+        rgba(0, 0, 0, var(--vignette)) 100%
+    );
+}
+
+/* Footer Controls */
+.footer-container {
+    background-color: var(--slot);
+    border-top-style: inset;
+    border-left-style: inset;
+    border-bottom-style: inset;
+    border-right-style: inset;
+    border-width: 5px;
+    border-color: var(--bg);
+}
+
+.footer-controls {
+    display: inline;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.footer-controls label {
+    text-align: right;
+}
+
+.footer-controls select {
+    margin-left: 0;
+    min-width: 220px;
+}

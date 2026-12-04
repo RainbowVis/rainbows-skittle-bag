@@ -12,7 +12,8 @@ const VERSIONS = {
     java: [
         { label: '26.2',                num: 26.02 },
         { label: '26.1',                num: 26.01 },
-        { label: '1.21.9 - 1.21.11',    num: 21.09 },
+        { label: '1.21.11',             num: 21.11 },
+        { label: '1.21.9',              num: 21.09 },
         { label: '1.21 - 1.21.8',       num: 21 },
         { label: '1.20.x',              num: 20 },
         { label: '1.19.x',              num: 19 },
@@ -201,6 +202,8 @@ $('calculate-btn').addEventListener('click', () => {
 });
 
 // ---------- Start ----------
+setupAppearance();
+
 setupThemeSelect(() => {
     refresh();
     if ($('result').innerHTML) {

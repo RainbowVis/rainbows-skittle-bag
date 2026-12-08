@@ -3,8 +3,6 @@
 // generic    = this theme's own "any enchantment" image (optional)
 // gifs       = enchant files in this theme that are .gif instead of .png (optional)
 // alias      = { enchantId: 'file name used by this pack' } (optional)
-const ASSETS = '../../shared/assets';
-
 const BOOK_THEMES = {
     default:
         {

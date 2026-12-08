@@ -41,19 +41,34 @@
     );
 }
 
-/* Footer Controls */
-.footer-container {
-    background-color: var(--slot);
-    border-top-style: inset;
-    border-left-style: inset;
-    border-bottom-style: inset;
-    border-right-style: inset;
-    border-width: 5px;
-    border-color: var(--bg);
+/* Page Title */
+.content-header {
+    grid-column: 1 / -1;
+    text-align: center;
 }
 
+.content-header h1 {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: clamp(18px, 3vw, 30px);
+    color: var(--purple);
+    text-shadow: 4px 4px 0 #000;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.content-header p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--text);
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Footer Controls */
 .footer-controls {
-    display: inline;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 10px 12px;
@@ -64,6 +79,21 @@
 }
 
 .footer-controls select {
-    margin-left: 0;
     min-width: 220px;
+}
+
+/* Dropdown Controls Menu */
+.nav-item {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+.nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
+    display: block;
 }

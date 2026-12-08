@@ -41,6 +41,7 @@ applyUiTheme();
 // ---------- Footer Dropdowns ----------
 function fillSelect(id, options, current, onPick) {
     const select = document.getElementById(id);
+    if (!select) return;
     select.innerHTML = Object.entries(options).map(([key, o]) =>
         `<option value="${key}" ${key === current ? 'selected' : ''}>${o.name}</option>`
     ).join('');

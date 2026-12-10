@@ -27,8 +27,8 @@ a.tool-card:hover {
 }
 
 .tool-card-icon {
-    width: 64px;
-    height: 64px;
+    width: auto;
+    height: 128px;
     image-rendering: pixelated;
 }
 

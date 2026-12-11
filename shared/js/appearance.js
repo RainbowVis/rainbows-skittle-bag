@@ -1,7 +1,11 @@
 // ---------- Interface Themes ----------
 const UI_THEMES = {
-    dark:   { name: 'Dark' },
-    light:  { name: 'Light' }
+    dark:         { name: 'Dark' },
+    light:        { name: 'Light' },
+    mint:         { name: 'Mint Green' },
+    lime:         { name: 'Lime Green' },
+    purple:       { name: 'Purple' },
+    darkred:      { name: 'Dark Red' }
 };
 
 // ---------- Backgrounds ----------

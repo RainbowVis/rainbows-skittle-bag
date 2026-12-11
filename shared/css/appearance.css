@@ -10,7 +10,7 @@
     --slot-light:  hsl(var(--hue) 60% 96%);
     --slot-hover:  hsl(var(--hue) 50% 74%);
 
-    --text:        hsl(var(--hue) 60% 42%);
+    --text:        hsl(var(--hue) 60% 30%);
     --ink:         hsl(var(--hue) 60% 12%);
     --muted:       hsl(var(--hue) 30% 30%);
     --heading:     hsl(var(--hue) 80% 20%);

@@ -60,6 +60,13 @@ const SITE_TABS = [
                 soon: true
             },
             {
+                title: "Enchantment Command Generator",
+                desc: "I know what you are...👀",
+                href: "tools/enchant-generator/#",
+                icon: "shared/images/icons/command.gif",
+                soon: true
+            },
+            {
                 title: "Coming Soon...",
                 desc: "More tools are on the way!...",
                 href: "#",

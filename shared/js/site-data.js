@@ -3,13 +3,29 @@ const SITE_TABS = [
         id: "home",
         name: "Home",
         href: "home/home.html",
-        items: []
+        items: [
+            {
+                title: "Coming Soon...",
+                desc: "Homepage is on the way!...",
+                href: "#",
+                icon: "shared/images/icons/question.png",
+                soon: true
+            }
+        ]
     },
     {
         id: "about",
         name: "About",
         href: "about/about.html",
-        items: []
+        items: [
+            {
+                title: "Coming Soon...",
+                desc: "About Me is on the way!...",
+                href: "#",
+                icon: "shared/images/icons/question.png",
+                soon: true
+            }
+        ]
     },
     {
         id: "tools",
@@ -20,11 +36,39 @@ const SITE_TABS = [
                 title: "Enchant Order Calculator",
                 desc: "Find the cheapest XP order for your item!",
                 href: "tools/enchant-order/index.html",
-                icon: "shared/images/icons/anvil.png"
+                icon: "shared/images/icons/enchanting_table.gif"
+            },
+            {
+                title: "Anvil Renamer",
+                desc: "Rename & Color any chosen item!",
+                href: "tools/anvil-renamer/#",
+                icon: "shared/images/icons/anvil.png",
+                soon: true
+            },
+            {
+                title: "Armor Trim Previewer",
+                desc: "Customize & Preview armor trims!",
+                href: "tools/armor-trim-previewer/#",
+                icon: "shared/images/icons/armor_stand.png",
+                soon: true
+            },
+            {
+                title: "Banner Maker",
+                desc: "Customize your own Banner!",
+                href: "tools/banner-maker/#",
+                icon: "shared/images/icons/banner.gif",
+                soon: true
+            },
+            {
+                title: "Enchantment Command Generator",
+                desc: "I know what you are...👀",
+                href: "tools/enchant-generator/#",
+                icon: "shared/images/icons/command.gif",
+                soon: true
             },
             {
                 title: "Coming Soon...",
-                desc: "More tools on the way!...",
+                desc: "More tools are on the way!...",
                 href: "#",
                 icon: "shared/images/icons/question.png",
                 soon: true
@@ -35,12 +79,28 @@ const SITE_TABS = [
         id: "guides",
         name: "Guides",
         href: "guides/guides.html",
-        items: []
+        items: [
+            {
+                title: "Coming Soon...",
+                desc: "Guides are on the way!...",
+                href: "#",
+                icon: "shared/images/icons/question.png",
+                soon: true
+            }
+        ]
     },
     {
         id: "wikis",
         name: "Wikis",
         href: "wikis/wikis.html",
-        items: []
+        items: [
+            {
+                title: "Coming Soon...",
+                desc: "Wikis are on the way!...",
+                href: "#",
+                icon: "shared/images/icons/question.png",
+                soon: true
+            }
+        ]
     }
 ];

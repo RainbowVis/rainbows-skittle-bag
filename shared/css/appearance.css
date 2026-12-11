@@ -1,4 +1,48 @@
-/* Light Theme */
+/* ---------- Bright Themes w/ Dark Text ---------- */
+:root[data-theme="mint"],
+:root[data-theme="lime"] {
+    --bg:          hsl(var(--hue) 45% 78%);
+    --panel:       hsl(var(--hue) 50% 88%);
+    --bevel-light: hsl(var(--hue) 60% 96%);
+    --bevel-dark:  hsl(var(--hue) 30% 62%);
+    --slot:        hsl(var(--hue) 50% 82%);
+    --slot-dark:   hsl(var(--hue) 30% 60%);
+    --slot-light:  hsl(var(--hue) 60% 96%);
+    --slot-hover:  hsl(var(--hue) 50% 74%);
+
+    --text:        hsl(var(--hue) 60% 30%);
+    --ink:         hsl(var(--hue) 60% 12%);
+    --muted:       hsl(var(--hue) 30% 30%);
+    --heading:     hsl(var(--hue) 80% 20%);
+    --heading-shadow: 2px 2px 0 rgba(255, 255, 255, 0.6);
+    --selected:    hsl(var(--hue) 75% 32%);
+
+    --green: #1b6b2e;
+    --gold: #8a5a00;
+    --danger: #b3261e;
+    --danger-bg: #ffd9d4;
+}
+
+/* ---------- Dark Themes w/ Bright Text ---------- */
+:root[data-theme="purple"],
+:root[data-theme="darkred"] {
+    --bg:          hsl(var(--hue) 45% 14%);
+    --panel:       hsl(var(--hue) 30% 24%);
+    --bevel-light: hsl(var(--hue) 28% 36%);
+    --bevel-dark:  hsl(var(--hue) 45% 10%);
+    --slot:        hsl(var(--hue) 30% 18%);
+    --slot-dark:   hsl(var(--hue) 50% 8%);
+    --slot-light:  hsl(var(--hue) 25% 34%);
+    --slot-hover:  hsl(var(--hue) 30% 26%);
+
+    --text:        hsl(var(--hue) 70% 90%);
+    --ink:         hsl(var(--hue) 70% 90%);
+    --muted:       hsl(var(--hue) 30% 70%);
+    --heading:     hsl(var(--hue) 90% 80%);
+    --heading-shadow: 2px 2px 0 #000;
+    --selected:    hsl(var(--hue) 90% 70%);
+}
+
 :root[data-theme="light"] {
     --bg: #6b6b6b;
     --panel: #c6c6c6;
@@ -13,6 +57,12 @@
     --heading-shadow: none;
     --selected: #ff6cf3;
 }
+
+/* ---------- One hue per theme ---------- */
+:root[data-theme="mint"]     { --hue: 150; }
+:root[data-theme="lime"]     { --hue: 85; }
+:root[data-theme="purple"]   { --hue: 270; }
+:root[data-theme="darkred"]  { --hue: 355; }
 
 /* Background Picture + Vignette */
 :root {

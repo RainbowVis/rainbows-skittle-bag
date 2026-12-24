@@ -39,12 +39,12 @@ export async function recolor(path, material, type) {
     const p = pattern.data, k = keys.data;
     for (let i = 0; i < p.length; i += 4) {
         if (p[i + 3] === 0) continue;
-        for (let j = 0; j < k.length; j += 4) {
-            if (p[i] === k[j] && p[i + 1] === k[j + 1] && p[i + 2] === k[j + 2]) {
-                p.set(colors.data.slice(j, j + 3), i);
-                break;
-            }
+
+        let best = 0;
+        for (let j = 4; j < k.length; j += 4) {
+            if (Math.abs(k[j] - p[i]) < Math.abs(k[best] - p[i])) best = j;
         }
+        p.set(colors.data.slice(best, best + 3), i);
     }
     const canvas = document.createElement("canvas");
     canvas.width = pattern.width;

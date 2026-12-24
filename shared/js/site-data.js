@@ -41,16 +41,14 @@ const SITE_TABS = [
             {
                 title: "Anvil Renamer",
                 desc: "Rename & Color any chosen item!",
-                href: "tools/anvil-renamer/#",
-                icon: "shared/images/icons/anvil.png",
-                soon: true
+                href: "tools/anvil-renamer/index.html",
+                icon: "shared/images/icons/anvil.png"
             },
             {
                 title: "Armor Trim Previewer",
                 desc: "Customize & Preview armor trims!",
-                href: "tools/armor-trim-previewer/#",
-                icon: "shared/images/icons/armor_stand.png",
-                soon: true
+                href: "tools/armor-trim-previewer/index.html",
+                icon: "shared/images/icons/armor_stand.png"
             },
             {
                 title: "Banner Maker",
@@ -64,6 +62,13 @@ const SITE_TABS = [
                 desc: "I know what you are...👀",
                 href: "tools/enchant-generator/#",
                 icon: "shared/images/icons/command.gif",
+                soon: true
+            },
+            {
+                title: "",
+                desc: "",
+                href: "tools/#",
+                icon: "shared/images/icons/#",
                 soon: true
             },
             {

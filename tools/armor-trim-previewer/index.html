@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>𝐑𝐚𝐢𝐧𝐛𝐨𝐰'𝐬 𝐒𝐤𝐢𝐭𝐭𝐥𝐞 𝐓𝐨𝐨𝐥𝐁𝐚𝐠 | 𝔸𝕣𝕞𝕠𝕣 𝕋𝕣𝕚𝕞 ℙ𝕣𝕖𝕧𝕚𝕖𝕨𝕖𝕣</title>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../../shared/css/base.css">
+        <link rel="stylesheet" href="../../shared/css/appearance.css">
+        <script src="../../shared/js/paths.js"></script>
+        <script src="../../shared/js/site-data.js"></script>
+        <script src="../../shared/js/header.js"></script>
+        <script src="../../shared/js/appearance.js"></script>
+        <script src="../../shared/js/supporter.js"></script>
+        <script src="../../shared/js/credits.js"></script>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="../../shared/images/icons/armor_stand.png">
+    </head>
+
+    <body data-page="tools">
+
+        <script src="../../shared/js/loader.js"></script>
+        <div id="bg-layer"></div>
+
+            <header class="header-container" id="site-header"></header>
+
+            <main>
+                <div class="content-header">
+                    <h1>Armor Trim<br>Previewer</h1>
+                    <p>Trim your armor and preview it here!</p>
+                </div>
+
+                <div class="page-body">
+                    <div class="side">
+                        <section class="smithing panel card">
+                            <h2>Smithing Table</h2>
+                            <div class="row">
+                                <label class="field">Edition
+                                    <select id="edition">
+                                        <option value="java">Java</option>
+                                        <option value="bedrock">Bedrock</option>
+                                    </select>
+                                </label>
+                                <label class="field">Version <select id="version"></select></label>
+                            </div>
+                            <div class="smithing-row">
+                                <button class="slot" data-type="template">Trim</button>
+                                <button class="slot" data-type="armor">Armor</button>
+                                <button class="slot" data-type="material">Material</button>
+                                <span>➜</span>
+                                <div class="slot" id="result">?</div>
+                            </div>
+                            <p id="summary"></p>
+
+                            <button type="button" id="share">Copy Share Link</button>
+                            <p id="share-note"></p>
+                        </section>
+
+                        <section class="info panel card" id="trim-info" hidden>
+                            <h2>Where to Find it?</h2>
+                            <p id="where"></p>
+                            <h2>Duplicate it</h2>
+                            <div class="craft-grid" id="craft"></div>
+                            <p>Makes 2 templates!</p>
+                        </section>
+                    </div>
+
+                    <section class="controls panel card">
+                        <div class="row">
+                            <button type="button" data-view="stand">Armor Stand</button>
+                            <button type="button" data-view="player">Player</button>
+                            <button type="button" data-view="floating">Floating</button>
+                        </div>
+
+                        <div id="viewer"></div>
+                        <button type="button" id="capture">Save Image</button>
+                        <p class="hint">Left-drag: Rotate | Right-drag: Move | Scroll: Zoom | Double-click: Reset</p>
+
+                        <div class="row">
+                            <label class="field">Camera
+                                <select id="camera-mode">
+                                    <option value="drag">Drag &amp; Zoom</option>
+                                    <option value="spin">Auto-Rotate</option>
+                                </select>
+                            </label>
+                            <label><input type="checkbox" id="full-set"> Full Armor Set</label>
+                        </div>
+
+                        <div class="row">
+                            <label class="field">Background
+                                <select id="scene-select">
+                                    <option value="theme">My Theme</option>
+                                    <option value="sky">Sky</option>
+                                    <option value="sunset">Sunset</option>
+                                    <option value="nether">Nether</option>
+                                    <option value="end">The End</option>
+                                    <option value="studio">Studio White</option>
+                                    <option value="green">Green Screen</option>
+                                    <option value="custom">My Picture</option>
+                                </select>
+                            </label>
+                            <label>Use your own <input type="file" id="scene-file" accept="image/*"></label>
+                        </div>
+
+                        <div id="player-options" class="row" hidden>
+                            <label class="field">Pose
+                                <select id="pose">
+                                    <option value="stand">Standing</option>
+                                    <option value="tpose">T-Pose</option>
+                                    <option value="sit">Sitting</option>
+                                    <option value="zombie">Zombie</option>
+                                    <option value="victory">Victory</option>
+                                    <option value="wave">Wave</option>
+                                    <option value="point">Pointing</option>
+                                    <option value="run">Running</option>
+                                    <option value="dab">Dab</option>
+                                    <option value="fight">Fighting Stance</option>
+                                </select>
+                            </label>
+                            <label><input type="checkbox" id="walk"> Walking</label>
+                            <label class="field">Model
+                                <select id="model">
+                                    <option value="steve">Steve (Wide)</option>
+                                    <option value="alex">Alex (Slim)</option>
+                                </select>
+                            </label>
+                            <input class="field" id="username" maxlength="16" placeholder="Java username" aria-label="Java username">
+                            <button type="button" id="load-skin">Load Skin</button>
+                            <label>Or Upload a Skin <input type="file" id="skin-file" accept="image/png"></label>
+                            <p id="skin-note"></p>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <dialog id="picker" class="panel">
+                <h3 id="picker-title"></h3>
+                <div id="picker-grid"></div>
+                <button id="picker-close">Close</button>
+            </dialog>
+
+            <dialog id="shot" class="panel">
+                <h3>Your Capture</h3>
+                <img id="shot-image" alt="Captured armor preview">
+                <p><a id="shot-download">Download</a> <button type="button" id="shot-close">Close</button></p>
+            </dialog>
+
+            <footer class="footer-container">
+                <div class="footer-controls">
+                    <label for="ui-theme-select">Interface:</label>
+                    <select id="ui-theme-select"></select>
+                    <label for="bg-select">Background:</label>
+                    <select id="bg-select"></select>
+                </div>
+            </footer>
+
+            <script src="../../shared/js/themes.js"></script>
+            <script src="../../shared/js/icons.js"></script>
+            <script>setupAppearance();</script>
+            <script src="js/data.js"></script>
+            <script src="js/app.js"></script>
+            <script src="js/share.js"></script>
+            <script src="js/info.js"></script>
+            <script src="js/tooltip.js"></script>
+            <script type="importmap">
+            { "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+                "gifenc": "https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js"
+            } }
+            </script>
+            <script type="module" src="js/preview.js"></script>
+    </body>
+</html>

@@ -617,48 +617,49 @@ main > .content-header, main > .page-body {
 }
 
 /* Support Button */
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 16px;
+}
+
 .support-slot {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
+    order: 1;
+    max-width: 100%;
 }
 
 .support-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
+    display: block;
+    padding: 6px;
     background: var(--slot);
-    color: var(--ink);
-    text-decoration: none;
     box-shadow:
         inset 3px 3px 0 var(--bevel-light),
         inset -3px -3px 0 var(--bevel-dark),
         0 0 0 3px #000;
 }
 
-.support-link:hover {
+.support-link:hover,
+.support-link:focus-visible {
     background: var(--slot-hover);
     outline: 3px solid var(--selected);
     outline-offset: 3px;
 }
 
 .support-link img {
-    width: 24px;
-    height: 24px;
-    image-rendering: pixelated;
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
-@media (max-width: 1300px) {
-    .support-slot {
-        position: static;
-        transform: none;
-        margin-top: 10px;
-        text-align: center;
-    }
-
-    .support-link {
-        display: inline-flex;
-    }
+.credit-note {
+    order: 2;
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.2;
 }

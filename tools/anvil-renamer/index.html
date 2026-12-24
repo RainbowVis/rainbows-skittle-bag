@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>𝐑𝐚𝐢𝐧𝐛𝐨𝐰'𝐬 𝐒𝐤𝐢𝐭𝐭𝐥𝐞 𝐓𝐨𝐨𝐥𝐁𝐚𝐠 | 𝔸𝕟𝕧𝕚𝕝 ℝ𝕖𝕟𝕒𝕞𝕖𝕣</title>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../../shared/css/base.css">
+        <link rel="stylesheet" href="../../shared/css/appearance.css">
+        <script src="../../shared/js/paths.js"></script>
+        <script src="../../shared/js/site-data.js"></script>
+        <script src="../../shared/js/header.js"></script>
+        <script src="../../shared/js/appearance.js"></script>
+        <script src="../../shared/js/supporter.js"></script>
+        <script src="../../shared/js/credits.js"></script>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="../../shared/images/favicons/anvil.png">
+    </head>
+
+    <body data-page="tools">
+
+        <script src="../../shared/js/loader.js"></script>
+        <div id="bg-layer"></div>
+
+            <header class="header-container" id="site-header"></header>
+
+            <main>
+                <div class="content-header">
+                    <h1>Anvil<br>Renamer</h1>
+                    <p>Rename &amp; Color any chosen item!</p>
+                </div>
+
+                <div class="page-body">
+                    <div class="anvil">
+                        <h2>Repair &amp; Name</h2>
+                        <input type="text" id="item-name" maxlength="50" aria-label="Item name">
+
+                        <div class="anvil-row">
+                            <div class="slot"><img id="icon-in" alt="Input item"></div>
+                            <span>+</span>
+                            <div class="slot"></div>
+                            <span id="arrow">➜</span>
+                            <div class="slot" id="slot-out" tabindex="0">
+                                <img id="icon-out" alt="Renamed item">
+                                <div id="tooltip"></div>
+                            </div>
+                        </div>
+
+                        <p id="cost">Enchantment Cost: 1</p>
+                        <p id="name-preview"></p>
+
+                        <div class="command-box">
+                            <h2>/give Command</h2>
+                            <p id="command"></p>
+                            <button type="button" id="copy-command">Copy command</button>
+                        </div>
+                    </div>
+
+                    <div class="controls panel">
+                        <label for="edition">Edition</label>
+                        <select id="edition">
+                            <option value="java">Java</option>
+                            <option value="bedrock">Bedrock</option>
+                        </select>
+
+                        <label for="item">Item</label>
+                        <select id="item">
+                            <option value="diamond_sword">Diamond Sword</option>
+                            <option value="netherite_pickaxe">Netherite Pickaxe</option>
+                            <option value="name_tag">Name Tag</option>
+                        </select>
+
+                        <div id="swatches"></div>
+                        <div id="style-swatches"></div>
+                        <p><span id="char-count">0</span> / 50</p>
+                        <p id="note"></p>
+                        <button type="button" id="copy">Copy name</button>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer-container">
+                <div class="footer-controls">
+                    <label for="ui-theme-select">Interface:</label>
+                    <select id="ui-theme-select"></select>
+                    <label for="bg-select">Background:</label>
+                    <select id="bg-select"></select>
+                </div>
+            </footer>
+
+            <script src="../../shared/js/themes.js"></script>
+            <script src="../../shared/js/icons.js"></script>
+            <script src="js/app.js"></script>
+    </body>
+</html>

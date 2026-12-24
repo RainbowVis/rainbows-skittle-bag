@@ -253,3 +253,7 @@ button.slot:hover {
     text-align: center;
     overflow-wrap: anywhere;
 }
+
+#shot-image {
+    background: repeating-conic-gradient(#999 0 25%, #ccc 0 50%) 0 0 / 24px 24px;
+}

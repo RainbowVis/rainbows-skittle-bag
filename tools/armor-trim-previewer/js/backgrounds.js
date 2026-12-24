@@ -17,6 +17,7 @@ export function setupBackgrounds(box) {
 
     function paint(ctx, w, h) {
         const choice = $("#scene-select").value;
+        if (choice === "transparent") return;
         if (choice === "custom" && custom) {
             const scale = Math.max(w / custom.width, h / custom.height);
             const cw = custom.width * scale, ch = custom.height * scale;
@@ -43,7 +44,9 @@ export function setupBackgrounds(box) {
         canvas.width = box.clientWidth || 600;
         canvas.height = box.clientHeight || 600;
         paint(canvas.getContext("2d"), canvas.width, canvas.height);
-        box.style.background = `url(${canvas.toDataURL()}) center / 100% 100%`;
+        box.style.background = $("#scene-select").value === "transparent"
+            ? "repeating-conic-gradient(#999 0 25%, #ccc 0 50%) 0 0 / 24px 24px"
+            : `url(${canvas.toDataURL()}) center / 100% 100%`;
     }
 
     $("#scene-select").onchange = show;

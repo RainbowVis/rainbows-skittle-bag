@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { GIFEncoder, quantize, applyPalette } from "gifenc";
+import { GIFEncoder, quantize } from "gifenc";
+import { gifFrame, reduceColors } from "./dither.js";
 
 const CRC = Array.from({ length: 256 }, (_, n) => {
     for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
@@ -38,8 +39,10 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
     const image = $("#shot-image"), link = $("#shot-download");
     const SPEED = 0.8;
 
-    const MAX_ANIMATION = 1024;
+    const MAX_ANIMATION = 4096;
     const chosenSize = () => Number($("#shot-size").value);
+    const quality = () => Math.min(100, Math.max(1, Number($("#quality").value) || 100));
+    const dither = () => $("#dither").value;
 
     const hidden = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 
@@ -66,7 +69,9 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
         for (let i = 0; i < total; i++) {
             root.rotation.y = (i / total) * Math.PI * 2;
             applyPose((i / total) * steps * (Math.PI * 2 / 6));
-            await use(snapshot(size), i, total);
+            const shot = snapshot(size);
+            await use(shot, i, total);
+            shot.width = shot.height = 0;
             button.textContent = `Saving… ${Math.round((i + 1) / total * 100)}%`;
             await new Promise(resolve => setTimeout(resolve));
         }
@@ -77,6 +82,13 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
         const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])];
         let sequence = 0;
         await eachFrame(30, async (canvas, i, total) => {
+            if (quality() < 100) {
+                const ctx = canvas.getContext("2d");
+                const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                reduceColors(image, quality(), dither());
+                ctx.putImageData(image, 0, 0);
+            }
+
             const { IHDR, IDAT } = await readPng(canvas);
             if (i === 0) {
                 parts.push(chunk("IHDR", IHDR[0]));
@@ -100,13 +112,34 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
         const gif = GIFEncoder();
         const clear = $("#scene-select").value === "transparent";
         const format = clear ? "rgba4444" : "rgb565";
-        await eachFrame(25, canvas => {
-            const { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
-            const palette = quantize(data, 256, { format, oneBitAlpha: clear });
+        const colors = Math.max(2, Math.round(quality() * 2.56));
+        const makePalette = data => quantize(data, colors, { format, oneBitAlpha: clear });
+        const pixels = canvas =>
+            canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+
+        let shared = null;
+        if ($("#global-palette").checked) {
+            const start = root.rotation.y;
+            const samples = [0, 1, 2, 3].map(side => {
+                root.rotation.y = side * Math.PI / 2;
+                return pixels(snapshot(256));
+            });
+            root.rotation.y = start;
+            const all = new Uint8ClampedArray(samples[0].length * 4);
+            samples.forEach((data, i) => all.set(data, i * data.length));
+            shared = makePalette(all);
+        }
+
+        await eachFrame(25, (canvas, i) => {
+            const data = pixels(canvas);
+            const palette = shared || makePalette(data);
             const hole = clear ? palette.findIndex(color => color[3] === 0) : -1;
-            gif.writeFrame(applyPalette(data, palette, format), canvas.width, canvas.height, {
-                palette, delay: 40,
-                transparent: hole >= 0, transparentIndex: Math.max(hole, 0),
+            const index = gifFrame(data, canvas.width, canvas.height, palette, dither(), format);
+            gif.writeFrame(index, canvas.width, canvas.height, {
+                palette: shared && i > 0 ? undefined : palette,
+                delay: 40,
+                transparent: hole >= 0,
+                transparentIndex: Math.max(hole, 0),
                 dispose: clear ? 2 : -1,
             });
         });
@@ -117,6 +150,8 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
     const label = () => button.textContent = isSpinning() ? "Save Turntable Animation" : "Save Image";
 
     button.onclick = async () => {
+        if (isSpinning() && chosenSize() > 1024 && !confirm(
+            "Large animations can take several minutes to render. It can crash the tab because of excessive usage. Continue?")) return;
         button.disabled = true;
         try {
             const spin = isSpinning(), gif = spin && $("#anim-format").value === "gif";

@@ -80,18 +80,34 @@
                             <label>Animation Format
                                 <select id="anim-format">
                                     <option value="apng">APNG (Best Quality)</option>
-                                    <option value="gif">GIF (works in more apps)</option>
+                                    <option value="gif" selected>GIF (works in more apps)</option>
                                 </select>
                             </label>
+
+                            <label class="field">Dithering
+                                <select id="dither">
+                                    <option value="floyd" selected>Floyd-Steinberg (smooth gradients)</option>
+                                    <option value="bayer">Bayer (ordered pattern)</option>
+                                    <option value="none">None (clean solid colors)</option>
+                                </select>
+                            </label>
+                            <label>Quality (1-100; higher = better quality) <input type="number" id="quality" min="1" max="100" value="50"></label>
+                            <label><input type="checkbox" id="global-palette" checked> Global palette (GIF; Uses 256-color table)</label>
                         </div>
 
                         <div class="row">
                             <label>Size
                                 <select id="shot-size">
+                                    <option value="128">128 × 128</option>
                                     <option value="256">256 × 256</option>
+                                    <option value="300">300 × 300</option>
                                     <option value="512">512 × 512</option>
+                                    <option value="600">600 × 600</option>
+                                    <option value="1000">1000 × 1000</option>
                                     <option value="1024" selected>1024 × 1024</option>
+                                    <option value="2000">2000 × 2000</option>
                                     <option value="2048">2048 × 2048</option>
+                                    <option value="4000">4000 × 4000</option>
                                     <option value="4096">4096 × 4096</option>
                                 </select>
                             </label>
@@ -100,7 +116,7 @@
                         <div class="row">
                             <label class="field">Camera
                                 <select id="camera-mode">
-                                    <option value="drag">Drag &amp; Zoom</option>
+                                    <option value="drag" selected>Drag &amp; Zoom</option>
                                     <option value="spin">Auto-Rotate</option>
                                 </select>
                             </label>
@@ -110,7 +126,7 @@
                         <div class="row">
                             <label class="field">Background
                                 <select id="scene-select">
-                                    <option value="theme">My Theme</option>
+                                    <option value="theme" selected>UI Theme (default)</option>
                                     <option value="sky">Sky</option>
                                     <option value="sunset">Sunset</option>
                                     <option value="nether">Nether</option>
@@ -127,7 +143,7 @@
                         <div id="player-options" class="row" hidden>
                             <label class="field">Pose
                                 <select id="pose">
-                                    <option value="stand">Standing</option>
+                                    <option value="stand" selected>Standing</option>
                                     <option value="tpose">T-Pose</option>
                                     <option value="sit">Sitting</option>
                                     <option value="zombie">Zombie</option>

@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { GIFEncoder, quantize, applyPalette } from "gifenc";
 
 const CRC = Array.from({ length: 256 }, (_, n) => {
@@ -37,15 +38,22 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
     const image = $("#shot-image"), link = $("#shot-download");
     const SPEED = 0.8;
 
-    function snapshot(width) {
-        const source = renderer.domElement;
+    const MAX_ANIMATION = 1024;
+    const chosenSize = () => Number($("#shot-size").value);
+
+    const hidden = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+
+    function snapshot(size) {
+        hidden.setSize(size, size, false);
+        const square = camera.clone();
+        square.aspect = 1;
+        square.updateProjectionMatrix();
         const canvas = document.createElement("canvas");
-        const w = canvas.width = width;
-        const h = canvas.height = Math.round(width * source.height / source.width);
+        canvas.width = canvas.height = size;
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        paintBackground(ctx, w, h);
-        renderer.render(scene, camera);
-        ctx.drawImage(source, 0, 0, w, h);
+        paintBackground(ctx, size, size);
+        hidden.render(scene, square);
+        ctx.drawImage(hidden.domElement, 0, 0, size, size);
         return canvas;
     }
 
@@ -53,12 +61,12 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
         const seconds = Math.PI * 2 / SPEED;
         const total = Math.round(seconds * fps);
         const steps = Math.round(seconds * 6 / (Math.PI * 2));
-        const width = Math.min(720, renderer.domElement.width);
+        const size = Math.min(chosenSize(), MAX_ANIMATION);
         const startAngle = root.rotation.y;
         for (let i = 0; i < total; i++) {
             root.rotation.y = (i / total) * Math.PI * 2;
             applyPose((i / total) * steps * (Math.PI * 2 / 6));
-            await use(snapshot(width), i, total);
+            await use(snapshot(size), i, total);
             button.textContent = `Saving… ${Math.round((i + 1) / total * 100)}%`;
             await new Promise(resolve => setTimeout(resolve));
         }
@@ -113,11 +121,12 @@ export function setupCapture({ renderer, scene, camera, root, paintBackground, a
         try {
             const spin = isSpinning(), gif = spin && $("#anim-format").value === "gif";
             const blob = !spin
-                ? await new Promise(resolve => snapshot(renderer.domElement.width).toBlob(resolve))
+                ? await new Promise(resolve => snapshot(chosenSize()).toBlob(resolve))
                 : gif ? await makeGif() : await makeApng();
             URL.revokeObjectURL(link.href);
             link.href = image.src = URL.createObjectURL(blob);
-            link.download = `${getName()}${spin ? "-spin" : ""}.${gif ? "gif" : "png"}`;
+            const size = spin ? Math.min(chosenSize(), MAX_ANIMATION) : chosenSize();
+            link.download = `${getName()}${spin ? "-spin" : ""}-${size}px.${gif ? "gif" : "png"}`;
             popup.showModal();
         } catch (error) { console.error(error); }
         button.disabled = false;

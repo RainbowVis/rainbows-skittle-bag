@@ -16,7 +16,7 @@ jobs:
           jq '.repository as $r
           | ($r.owner.login | ascii_downcase) as $o
           | (if ($r.homepage // "") != "" then $r.homepage
-            elif $r.has_pages then "https://" + $o + ".github.io/" + (if ($r.name | ascii_downcase) == #o + ".github.io" then "" else $r.name + "/" end)
+            elif $r.has_pages then "https://" + $o + ".github.io/" + (if ($r.name | ascii_downcase) == $o + ".github.io" then "" else $r.name + "/" end)
             else null end) as $site
           | {embeds:[{
             title: ("⭐ New push/commit to " + .repository.name),
@@ -24,7 +24,7 @@ jobs:
             color: 10181046,
             author: {name: .sender.login, icon_url: .sender.avatar_url},
             description: ([.commits[] | "• [`" + .id[0:7] + "`](" + .url + ") " + (.message | split("\n")[0])] | join("\n") | .[0:4000]),
-            field: [{
+            fields: [{
               name: "Links",
               value: ("[📂 View Repository](" + $r.html_url + ")" + (if $site then "\n[🌐 Visit Website](" + $site + ")" else "" end))
             }],

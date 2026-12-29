@@ -25,8 +25,8 @@ jobs:
             author: {name: .sender.login, icon_url: .sender.avatar_url},
             description: ([.commits[] | "• [`" + .id[0:7] + "`](" + .url + ") " + (.message | split("\n")[0])] | join("\n") | .[0:4000]),
             fields: [{
-              name: "Links",
-              value: ("[📂 View Repository](" + $r.html_url + ")" + (if $site then "\n[🌐 Visit Website](" + $site + ")" else "" end))
+              name: "Links:",
+              value: ("[📂 View Repository ⬅](" + $r.html_url + ")" + (if $site then "\n[🌐 Visit Website ⬅](" + $site + ")" else "" end))
             }],
             footer: {text: ("Branch: " + (.ref | sub("refs/heads/"; "")))},
             timestamp: .head_commit.timestamp

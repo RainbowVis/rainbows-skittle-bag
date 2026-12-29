@@ -5,11 +5,28 @@ const SITE_TABS = [
         href: "home/home.html",
         items: [
             {
-                title: "Coming Soon...",
-                desc: "Homepage is on the way!...",
-                href: "#",
-                icon: "shared/images/icons/question.png",
-                soon: true
+                title: "About",
+                desc: "This is about ME!",
+                href: "about/about.html",
+                icon: "shared/images/favicons/about.png"
+            },
+            {
+                title: "Guides",
+                desc: "For all the Guides I make!",
+                href: "guides/guides.html",
+                icon: "shared/images/favicons/guides.png"
+            },
+            {
+                title: "Tools",
+                desc: "Tools for EVERYONE to use!",
+                href: "tools/tools.html",
+                icon: "shared/images/favicons/tools.png"
+            },
+            {
+                title: "Wikis",
+                desc: "For the people that love Wikis!",
+                href: "wikis/wikis.html",
+                icon: "shared/images/favicons/wikis.png"
             }
         ]
     },

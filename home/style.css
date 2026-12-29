@@ -8,8 +8,11 @@
 
 .card {
     background: var(--panel-bg, #2b2b2b);
-    color: var(--text-color, #eee);
+    color: var(--ink, var(--text));
+    border: 3px solid;
+    border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
     padding: 1rem;
+    text-decoration: none;
 }
 
 .card-grid {

@@ -1,3 +1,13 @@
+const grid = document.getElementById('page-cards');
+
+SITE_TABS.filter(tab => tab.id !== 'home').forEach(tab => {
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.href = ROOT + tab.href;
+    card.innerHTML = `<h2>${tab.name}</h2><p>${tab.desc}</p>`;
+    grid.append(card);
+});
+
 document.querySelectorAll('[data-tab]').forEach(button => {
     button.addEventListener('click', () => {
         document.querySelectorAll('.tab-panel').forEach(panel => {

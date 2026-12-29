@@ -11,16 +11,16 @@ const SITE_TABS = [
                 icon: "shared/images/favicons/about.png"
             },
             {
-                title: "Guides",
-                desc: "For all the Guides I make!",
-                href: "guides/guides.html",
-                icon: "shared/images/favicons/guides.png"
-            },
-            {
                 title: "Tools",
                 desc: "Tools for EVERYONE to use!",
                 href: "tools/tools.html",
                 icon: "shared/images/favicons/tools.png"
+            },
+            {
+                title: "Guides",
+                desc: "For all the Guides I make!",
+                href: "guides/guides.html",
+                icon: "shared/images/favicons/guides.png"
             },
             {
                 title: "Wikis",

@@ -3,11 +3,23 @@
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 350px;
+    grid-column: 1 /-1;
     gap: 1rem;
 }
 
+.home-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-self: start;
+}
+
+.home iframe {
+    border: 0;
+}
+
 .card {
-    background: var(--panel-bg, #2b2b2b);
+    background: var(--panel);
     color: var(--ink, var(--text));
     border: 3px solid;
     border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
@@ -39,6 +51,18 @@
     background: #d32f2f;
     color: white;
     padding: 0 6px;
+}
+
+#twitch {
+    min-height: 300px;
+}
+
+#twitch iframe {
+    height: 100%;
+}
+
+a.card:hover {
+    outline: 3px solid var(--selected);
 }
 
 @media (max-width: 850px) {

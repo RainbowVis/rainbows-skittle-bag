@@ -4,12 +4,14 @@ SITE_TABS.filter(tab => tab.id !== 'home').forEach(tab => {
     const card = document.createElement('a');
     card.className = 'card';
     card.href = ROOT + tab.href;
-    card.innerHTML = `<h2>${tab.name}</h2><p>${tab.desc}</p>`;
+    card.innerHTML = `<img class="icon big" src="${ROOT + itemsFor.icon}" alt="">
+        <h2>${item.title}</h2><p>${item.desc}</p>`;
     grid.append(card);
 });
 
 document.querySelectorAll('[data-tab]').forEach(button => {
     button.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('selected', b === button));
         document.querySelectorAll('.tab-panel').forEach(panel => {
             panel.hidden = panel.id !== button.dataset.tab;
         });

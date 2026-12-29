@@ -13,7 +13,7 @@ jobs:
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
-          jq '{.repository as $r
+          jq '.repository as $r
           | ($r.owner.login | ascii_downcase) as $o
           | (if ($r.homepage // "") != "" then $r.homepage
             elif $r.has_pages then "https://" + $o + ".github.io/" + (if ($r.name | ascii_downcase) == #o + ".github.io" then "" else $r.name + "/" end)

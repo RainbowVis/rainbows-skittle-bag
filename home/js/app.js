@@ -1,10 +1,10 @@
 const grid = document.getElementById('page-cards');
 
-SITE_TABS.filter(tab => tab.id !== 'home').forEach(tab => {
+SITE_TABS.filter(tab => tab.id !== 'home').forEach(item => {
     const card = document.createElement('a');
     card.className = 'card';
-    card.href = ROOT + tab.href;
-    card.innerHTML = `<img class="icon big" src="${ROOT + itemsFor.icon}" alt="">
+    card.href = ROOT + item.href;
+    card.innerHTML = `<img class="icon big" src="${ROOT + item.icon}" alt="">
         <h2>${item.title}</h2><p>${item.desc}</p>`;
     grid.append(card);
 });

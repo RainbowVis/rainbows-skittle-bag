@@ -1,0 +1,25 @@
+name: Discord Commit Message
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  notify:
+    if: github.event.head_commit != null
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Send card
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          jq '{embeds:[{
+            title: ("⭐ New push/commit to " + .repository.name),
+            url: .compare,
+            color: 10181046,
+            author: {name: .sender.login, icon_url: .sender.avatar_url},
+            description: ([.commits[] | "• [`" + .id[0:7] + "`](" + .url + ") " + (.message | split("\n")[0])] | join("\n") | .[0:4000]),
+            footer: {text: ("Branch: " + (.ref | sub("refs/heads/"; "")))},
+            timestamp: .head_commit.timestamp
+          }]}' "$GITHUB_EVENT_PATH" |
+          curl --fail -H "Content-Type: application/json" -d @- "$WEBHOOK"

@@ -1,0 +1,45 @@
+.home {
+    width: min(100% - 2rem, 1200px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 1rem;
+}
+
+.card {
+    background: var(--panel-bg, #2b2b2b);
+    color: var(--text-color, #eee);
+    padding: 1rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tab-panel, .tab-panel iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.home-side iframe {
+    width: 100%;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+#live-badge {
+    background: #d32f2f;
+    color: white;
+    padding: 0 6px;
+}
+
+@media (max-width: 850px) {
+    .home {
+        grid-template-columns: 1fr;
+    }
+}

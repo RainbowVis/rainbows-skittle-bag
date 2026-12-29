@@ -1,0 +1,33 @@
+document.querySelectorAll('[data-tab]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.hidden = panel.id !== button.dataset.tab;
+        });
+    });
+});
+
+const player = new Twitch.Player('twitch', {
+    channel: 'rainbow_vis', width: '100%', height: '100%', autoplay: false
+});
+const badge = document.getElementById('live-badge');
+player.addEventListener(Twitch.Player.ONLINE, () => badge.hidden = false);
+player.addEventListener(Twitch.Player.OFFLINE, () => badge.hidden = true);
+
+
+const discord = document.getElementById('discord');
+
+function matchDiscord() {
+    const bg = getComputedStyle(document.querySelector('.card')).backgroundColor;
+    const [r, g, b] = bg.match(/\d+/g).map(Number);
+    const theme = (r + g + b) / 3 > 128 ? 'light' : 'dark';
+    const url = new URL(discord.src);
+    if (url.searchParams.get('theme') !== theme) {
+        url.searchParams.set('theme', theme);
+        discord.src = url;
+    }
+}
+
+matchDiscord();
+const watcher = new MutationObserver(matchDiscord);
+watcher.observe(document.documentElement, { attributes: true });
+watcher.observe(document.body, { attributes: true });

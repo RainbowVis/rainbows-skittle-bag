@@ -72,6 +72,15 @@ a.card:hover {
     align-items: start;
 }
 
+.social-btn {
+    display: block;
+    text-decoration: none;
+}
+
+.socials blockquote {
+    margin: 0;
+}
+
 @media (max-width: 1000px) {
     main .home {
         grid-template-columns: minmax(0, 1fr);

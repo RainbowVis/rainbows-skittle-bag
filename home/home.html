@@ -7,6 +7,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="../shared/css/base.css">
         <link rel="stylesheet" href="../shared/css/appearance.css">
+        <link rel="stylesheet" href="style.css">
         <link rel="icon" type="image/png" href="../shared/images/favicons/home.png">
         <script src="../shared/js/paths.js"></script>
         <script src="../shared/js/site-data.js"></script>
@@ -33,6 +34,24 @@
                 <div class="home-main">
                     <section class="card-grid" id="page-cards"></section>
 
+                    <div class="socials">
+                        <section class="card">
+                            <h2>My posts on X</h2>
+                            <a class="twitter-timeline" data-height="500" data-theme="dark" data-dnt="true"
+                                href="https://x.com/Rainbow__Vis">See my posts on X</a>
+                        </section>
+
+                        <section class="card">
+                            <h2>My TikTok</h2>
+                            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@rainbow_vis"
+                                    data-unique-id="rainbow_vis" data-embed-type="creator">
+                                <section><a href="https://www.tiktok.com/@rainbow_vis">@rainbow_vis</a></section>
+                            </blockquote>
+                        </section>
+                    </div>
+                </div>
+
+                <aside class="home-side">
                     <section class="card">
                         <button class="slot selected" data-tab="twitch">Twitch <span id="live-badge" hidden>LIVE</span></button>
                         <button class="slot" data-tab="youtube">YouTube</button>
@@ -40,16 +59,13 @@
                         <div class="tab-panel" id="twitch"></div>
                         <div class="tab-panel" id="youtube" hidden>
                             <iframe src="https://www.youtube.com/embed?listType=playlist&list=PL7ychaYMub1PFX5rSgQK3hAYtrtQruggl"
-                                title="YouTube Videos" allowfullscreen></iframe>
+                                title="YouTube Videos" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         </div>
                     </section>
-                </div>
 
-                <aside class="home-side">
                     <iframe id="discord" src="https://discord.com/widget?id=1318693081574543380&theme=dark"
                         height="500" title="Discord Server" allowtransparency="true"
                         sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-                    <a class="card" href="https://x.com/Rainbow__Vis">X / Twitter</a>
                 </aside>
             </div>
         </main>
@@ -67,5 +83,7 @@
         <script>setupAppearance();</script>
         <script src="https://player.twitch.tv/js/embed/v1.js"></script>
         <script src="js/app.js"></script>
+        <script async src="https://platform.x.com/widgets.js"></script>
+        <script async src="https://www.tiktok.com/embed.js"></script>
     </body>
 </html>

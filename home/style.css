@@ -2,7 +2,7 @@
     width: min(100% - 2rem, 1200px);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 350px;
+    grid-template-columns: minmax(0, 1fr) 440px;
     grid-column: 1 /-1;
     gap: 1rem;
 }
@@ -65,8 +65,15 @@ a.card:hover {
     outline: 3px solid var(--selected);
 }
 
-@media (max-width: 850px) {
+.socials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
     .home {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

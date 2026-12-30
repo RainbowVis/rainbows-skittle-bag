@@ -1,6 +1,6 @@
 const grid = document.getElementById('page-cards');
 
-SITE_TABS.filter(tab => tab.id !== 'home').forEach(item => {
+SITE_TABS.find(tab => tab.id === 'home').items.forEach(item => {
     const card = document.createElement('a');
     card.className = 'card';
     card.href = ROOT + item.href;

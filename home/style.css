@@ -1,4 +1,4 @@
-.home {
+main .home {
     width: min(100% - 2rem, 1200px);
     margin: 0 auto;
     display: grid;
@@ -14,7 +14,7 @@
     align-self: start;
 }
 
-.home iframe {
+main .home iframe {
     border: 0;
 }
 
@@ -73,7 +73,7 @@ a.card:hover {
 }
 
 @media (max-width: 1000px) {
-    .home {
+    main .home {
         grid-template-columns: minmax(0, 1fr);
     }
 }

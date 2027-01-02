@@ -81,8 +81,128 @@ a.card:hover {
     margin: 0;
 }
 
+.updates-btn {
+    font: inherit;
+    padding: 8px 14px;
+    cursor: pointer;
+    position: fixed;
+    right: 16px;
+    top: var(--updates-top, 80px);
+    z-index: 9;
+    white-space: nowrap;
+    transition: right .35s, padding .35s;
+}
+
+.updates-btn:hover {
+    outline: 3px solid var(--selected);
+}
+
+.updates-btn.unseen {
+    animation: updates-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes updates-pulse {
+    50% {
+        tranform: scale(1.08);
+        box-shadow: 0 0 0 2px rgba(255, 80, 80, .6), 0 0 16px 4px rgba(255, 60, 60, .5);
+    }
+}
+
+.updates-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--updates-top, 80px) 16px var(--updates-bottom, 120px);
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(5px);
+}
+
+.updates-box {
+    position: relative;
+    width: min(560px, 100% - 136px);
+    height: min(600px, 100%);
+}
+
+.updates-window {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.updates-close-box {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px);
+    padding: 4px;
+}
+
+.updates-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.update-card {
+    flex-shrink: 0;
+    padding: 12px;
+    background: var(--slot);
+    border: 3px solid var(--bevel-light);
+}
+
+.updates-label {
+    display: inline-block;
+    white-space: pre;
+    overflow: hidden;
+    vertical-align: bottom;
+    max-width: 260px;
+    transition: max-width .35s;
+}
+
+.updates-btn.tucked {
+    right: 0;
+    padding: 8px 6px;
+}
+
+.updates-btn.tucked .updates-label {
+    max-width: 0;
+}
+
+.updates-btn.tucked:hover .updates-label, .updates-btn.tucked:focus-visible .updates-label {
+    max-width: 260px;
+}
+
+#updates-new {
+    background: #d32f2f;
+    color: white;
+    padding: 0 6px;
+}
+
+@media (max-width: 600px) {
+    .updates-box {
+        width: calc(100% - 68px);
+        margin-right: 68px;
+    }
+}
+
 @media (max-width: 1000px) {
     main .home {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .updates-btn {
+        right: 0;
+        padding: 8px 6px;
+    }
+
+    .updates-btn .updates-label, .updates-btn.tucked:hover .updates-label, .updates-btn.tucked:focus-visible .updates-label {
+        max-width: 0;
     }
 }

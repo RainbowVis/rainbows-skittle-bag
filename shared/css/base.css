@@ -640,8 +640,7 @@ main > .content-header, main > .page-body {
         0 0 0 3px #000;
 }
 
-.support-link:hover,
-.support-link:focus-visible {
+.support-link:hover, .support-link:focus-visible {
     background: var(--slot-hover);
     outline: 3px solid var(--selected);
     outline-offset: 3px;
@@ -662,4 +661,15 @@ main > .content-header, main > .page-body {
     text-align: center;
     font-size: 16px;
     line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+    .header-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    header a {
+        padding: 6px 10px;
+    }
 }
